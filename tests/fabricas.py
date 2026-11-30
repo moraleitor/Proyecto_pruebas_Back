@@ -8,8 +8,8 @@ el mismo código al inicio de cada prueba.
 from datetime import date  # fechas de ejemplo
 from decimal import Decimal  # dinero con precisión exacta
 
-from apps.usuarios.models import Usuario
-from apps.viajes.models import Viaje
+from apps.models import Usuario
+from apps.models import Viaje
 
 # Contraseña que usan todos los usuarios de prueba (cumple la regex: letras y números)
 CONTRASENA = "clave12345"

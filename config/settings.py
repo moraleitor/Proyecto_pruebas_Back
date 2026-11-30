@@ -42,18 +42,12 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework_simplejwt",
     "corsheaders",
-    # Apps de TravelMate (una por módulo)
-    "apps.usuarios",
-    "apps.viajes",
-    "apps.destinos",
-    "apps.actividades",
-    "apps.gastos",
-    "apps.sitios_culturales",
-    "apps.notas",
+    # App general de TravelMate: reúne los modelos y las capas de todos los módulos
+    "apps.apps.TravelmateConfig",
 ]
 
 # Modelo de usuario propio: así el login JWT usa la tabla Usuario del proyecto
-AUTH_USER_MODEL = "usuarios.Usuario"
+AUTH_USER_MODEL = "travelmate.Usuario"
 
 # ---------------------------------------------------------------------------
 # Django REST Framework y JWT

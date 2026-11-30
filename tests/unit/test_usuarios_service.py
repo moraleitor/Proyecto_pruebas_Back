@@ -4,7 +4,7 @@ Pruebas unitarias del servicio de usuarios (registro).
 
 from django.test import TestCase  # clase de pruebas con base de datos temporal
 
-from apps.usuarios.service.usuarios_service import UsuariosService
+from apps.service.usuarios_service.usuarios_service import UsuariosService
 
 
 class UsuariosServiceTests(TestCase):

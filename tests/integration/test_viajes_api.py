@@ -2,7 +2,7 @@
 Prueba de integración del CRUD de viajes por HTTP.
 """
 
-from apps.viajes.models import Viaje
+from apps.models import Viaje
 from tests.integration.base import ApiTestCase
 
 

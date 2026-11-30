@@ -7,8 +7,8 @@ from decimal import Decimal
 
 from django.test import TestCase
 
-from apps.gastos.models import Gasto
-from apps.gastos.service.gastos_service import GastosService
+from apps.models import Gasto
+from apps.service.gastos_service.gastos_service import GastosService
 from tests.fabricas import crear_usuario, crear_viaje
 
 

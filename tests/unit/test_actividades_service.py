@@ -6,8 +6,8 @@ from datetime import date, time
 
 from django.test import TestCase
 
-from apps.actividades.service.actividades_service import ActividadesService
-from apps.viajes.models import Viaje
+from apps.service.actividades_service.actividades_service import ActividadesService
+from apps.models import Viaje
 from tests.fabricas import crear_usuario, crear_viaje
 
 

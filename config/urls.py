@@ -8,13 +8,13 @@ from django.contrib import admin
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
-from apps.actividades.api.actividades_api import ActividadesApi
-from apps.destinos.api.destinos_api import DestinosApi
-from apps.gastos.api.gastos_api import GastoDecisionApi, GastosApi, ResumenPresupuestoApi
-from apps.notas.api.notas_api import NotasApi
-from apps.sitios_culturales.api.sitios_culturales_api import SitiosCulturalesApi
-from apps.usuarios.api.usuarios_api import LoginApi, PerfilApi, RegistroApi
-from apps.viajes.api.viajes_api import ViajesApi
+from apps.api.actividades_api.actividades_api import ActividadesApi
+from apps.api.destinos_api.destinos_api import DestinosApi
+from apps.api.gastos_api.gastos_api import GastoDecisionApi, GastosApi, ResumenPresupuestoApi
+from apps.api.notas_api.notas_api import NotasApi
+from apps.api.sitios_culturales_api.sitios_culturales_api import SitiosCulturalesApi
+from apps.api.usuarios_api.usuarios_api import LoginApi, PerfilApi, RegistroApi
+from apps.api.viajes_api.viajes_api import ViajesApi
 
 urlpatterns = [
     # Panel de administración de Django

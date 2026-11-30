@@ -6,9 +6,9 @@ from datetime import date, time  # fechas y horas de ejemplo
 
 from django.test import TestCase
 
-from apps.actividades.service.actividades_service import ActividadesService
-from apps.viajes.models import Viaje
-from apps.viajes.service.viajes_service import ViajesService
+from apps.service.actividades_service.actividades_service import ActividadesService
+from apps.models import Viaje
+from apps.service.viajes_service.viajes_service import ViajesService
 from tests.fabricas import crear_usuario, crear_viaje
 
 

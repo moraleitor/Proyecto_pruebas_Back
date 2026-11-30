@@ -7,17 +7,22 @@ sitios culturales y notas o pendientes. Cada usuario solo ve y modifica su propi
 ## Estructura
 
 ```
-config/            Configuración de Django y rutas principales
-common/            Clases base (api, servicio, repositorio) y validadores con regex
-apps/<modulo>/
-    api/           Vistas HTTP (api/serializers/ valida el formato de los datos)
-    service/       Reglas de negocio
-    repository/    Consultas a la base de datos
-    models.py      Tablas
+config/                Configuración de Django y rutas principales
+common/                Clases base (api, servicio, repositorio) y validadores con regex
+apps/                  App general de TravelMate
+    api/<modulo>_api/              Vista HTTP del módulo y su serializer (valida el formato de los datos)
+    service/<modulo>_service/      Reglas de negocio del módulo
+    repository/<modulo>_repository/  Consultas a la base de datos del módulo
+    models/                        Un archivo por tabla
+    admin/                         Un archivo por módulo para el panel /admin/
+    migrations/                    Migraciones de la base de datos
 tests/
     unit/          Pruebas unitarias (12)
     integration/   Pruebas de integración por HTTP (5)
 ```
+
+Los módulos son: usuarios, viajes, destinos, actividades, gastos, sitios_culturales y notas.
+Por ejemplo, el módulo de notas tiene `api/notas_api/`, `service/notas_service/` y `repository/notas_repository/`.
 
 Flujo de una petición: `api -> serializer -> service -> repository -> modelo`.
 
