@@ -1,33 +1,24 @@
-from typing import Optional
-from django.db.models import QuerySet
+"""
+Repositorio de actividades: consultas y escritura sobre la tabla Actividad.
+"""
+
+from common.repositorio_base import RepositorioBase
 from apps.actividades.models import Actividad
 
 
-class ActividadesRepository:
-    # Aquí estamos declarando una referencia a la clase del modelo
-    model = Actividad
+class ActividadesRepository(RepositorioBase):
+    """
+    Esta clase sirve para:
+    1. Hacer el CRUD de actividades heredando las operaciones del repositorio base.
+    2. Llegar al dueño de la actividad a través de su viaje.
+    3. Ocultar las actividades cuyo viaje esté inactivo.
+    """
 
-    def create(self, **data) -> Actividad:
-        return Actividad.objects.create(**data)
-
-    def update(self, id: int, **data) -> Optional[Actividad]:
-        obj = Actividad.objects.filter(pk=id).first()
-        if not obj:
-            return None
-
-        for field, value in data.items():
-            setattr(obj, field, value)
-
-        obj.save()
-        return obj
-
-    # Método recomendado para "eliminar": cambia el estado del registro a inactivo
-    def deactivate(self, id: int) -> bool:
-        updated = Actividad.objects.filter(pk=id).update(actividad_estado='0')
-        return updated > 0
-
-    def list_actividades(self) -> QuerySet[Actividad]:
-        return self.model.objects.select_related('viaje').all()
-
-    def get_by_id(self, id: int) -> Optional[Actividad]:
-        return Actividad.objects.select_related('viaje').filter(pk=id).first()
+    # Modelo con el que trabaja este repositorio
+    modelo = Actividad
+    # El dueño de la actividad es el dueño de su viaje
+    ruta_propietario = "viaje__usuario"
+    # Se carga el viaje junto con la actividad
+    relaciones = ("viaje",)
+    # Si el viaje está inactivo, la actividad tampoco se muestra
+    padres_activos = ("viaje__activo",)

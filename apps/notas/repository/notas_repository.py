@@ -1,33 +1,24 @@
-from typing import Optional
-from django.db.models import QuerySet
+"""
+Repositorio de notas: consultas y escritura sobre la tabla Nota.
+"""
+
+from common.repositorio_base import RepositorioBase
 from apps.notas.models import Nota
 
 
-class NotasRepository:
-    # Aquí estamos declarando una referencia a la clase del modelo
-    model = Nota
+class NotasRepository(RepositorioBase):
+    """
+    Esta clase sirve para:
+    1. Hacer el CRUD de notas heredando las operaciones del repositorio base.
+    2. Llegar al dueño de la nota a través de su viaje.
+    3. Ocultar las notas cuyo viaje esté inactivo.
+    """
 
-    def create(self, **data) -> Nota:
-        return Nota.objects.create(**data)
-
-    def update(self, id: int, **data) -> Optional[Nota]:
-        obj = Nota.objects.filter(pk=id).first()
-        if not obj:
-            return None
-
-        for field, value in data.items():
-            setattr(obj, field, value)
-
-        obj.save()
-        return obj
-
-    # Método recomendado para "eliminar": cambia el estado del registro a inactivo
-    def deactivate(self, id: int) -> bool:
-        updated = Nota.objects.filter(pk=id).update(nota_estado='0')
-        return updated > 0
-
-    def list_notas(self) -> QuerySet[Nota]:
-        return self.model.objects.select_related('viaje').all()
-
-    def get_by_id(self, id: int) -> Optional[Nota]:
-        return Nota.objects.select_related('viaje').filter(pk=id).first()
+    # Modelo con el que trabaja este repositorio
+    modelo = Nota
+    # El dueño de la nota es el dueño de su viaje
+    ruta_propietario = "viaje__usuario"
+    # Se carga el viaje junto con la nota
+    relaciones = ("viaje",)
+    # Si el viaje está inactivo, la nota tampoco se muestra
+    padres_activos = ("viaje__activo",)

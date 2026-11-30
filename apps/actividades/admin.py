@@ -5,6 +5,13 @@ from apps.actividades.models import Actividad
 
 @admin.register(Actividad)
 class ActividadAdmin(admin.ModelAdmin):
-    list_display = ('actividad_id', 'actividad_nombre', 'actividad_descripcion', 'actividad_fecha', 'actividad_estado')
-    list_display_links = ('actividad_id', 'actividad_nombre')
-    search_fields = ('actividad_nombre',)
+    """
+    Esta clase sirve para consultar y editar actividades desde el panel /admin/.
+    """
+
+    # Columnas que se ven en la lista
+    list_display = ("id_actividad", "nombre", "viaje", "fecha", "hora", "activo")
+    # Columnas que funcionan como enlace al detalle
+    list_display_links = ("id_actividad", "nombre")
+    # Campos por los que se puede buscar
+    search_fields = ("nombre",)

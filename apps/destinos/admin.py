@@ -5,6 +5,13 @@ from apps.destinos.models import Destino
 
 @admin.register(Destino)
 class DestinoAdmin(admin.ModelAdmin):
-    list_display = ('destino_id', 'destino_nombre', 'destino_pais', 'destino_ciudad', 'destino_descripcion', 'destino_estado')
-    list_display_links = ('destino_id', 'destino_nombre')
-    search_fields = ('destino_nombre', 'destino_pais',)
+    """
+    Esta clase sirve para consultar y editar destinos desde el panel /admin/.
+    """
+
+    # Columnas que se ven en la lista
+    list_display = ("id_destino", "nombre", "viaje", "latitud", "longitud", "activo")
+    # Columnas que funcionan como enlace al detalle
+    list_display_links = ("id_destino", "nombre")
+    # Campos por los que se puede buscar
+    search_fields = ("nombre",)

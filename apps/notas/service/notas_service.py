@@ -1,50 +1,67 @@
-# Esta capa orquesta las reglas de negocio y es la que se comunica con la capa repository
+"""
+Servicio de notas: reglas de negocio de las notas y los pendientes.
+"""
 
-from typing import Optional
-from django.db.models import QuerySet
-from apps.notas.models import Nota
+from common.servicio_base import ServicioBase
 from apps.notas.repository.notas_repository import NotasRepository
+from apps.viajes.repository.viajes_repository import ViajesRepository
 
 
-class NotasService:
+class NotasService(ServicioBase):
+    """
+    Esta clase sirve para:
+    1. Crear notas y pendientes solo en viajes del usuario.
+    2. Permitir marcar como completados únicamente los pendientes.
+    3. Impedir que una nota se mueva a otro viaje.
+    """
 
-    def __init__(self, repository: Optional[NotasRepository] = None) -> None:
-        self.repository = repository or NotasRepository()
+    # Repositorio que usa este servicio
+    clase_repositorio = NotasRepository
 
-    # ------------- Consultas ------------------
+    def __init__(self, repositorio=None, viajes=None):
+        """
+        Este método sirve para crear el servicio con el repositorio de notas
+        y el de viajes (necesario para comprobar la propiedad del viaje).
+        """
+        # Se inicializa la parte común del servicio
+        super().__init__(repositorio)
+        # Repositorio de viajes, reemplazable en las pruebas
+        self.viajes = viajes or ViajesRepository()
 
-    def list_notas(self) -> QuerySet[Nota]:
-        return self.repository.list_notas()
+    def validar_completada(self, es_pendiente, completada):
+        """
+        Este método sirve para comprobar que solo los pendientes se completen.
+        """
+        # Una nota normal no tiene nada que "completar"
+        if completada and not es_pendiente:
+            raise ValueError("Solo un pendiente puede marcarse como completado.")
 
-    def get_nota_id(self, id: int) -> Optional[Nota]:
-        return self.repository.get_by_id(id)
+    def crear(self, usuario, **datos):
+        """
+        Este método sirve para crear una nota o un pendiente en un viaje del usuario.
+        """
+        # El viaje debe existir, estar activo y ser del usuario
+        self.exigir_propio(self.viajes, usuario, datos["viaje"], "El viaje no existe o no te pertenece.")
+        # Solo un pendiente puede quedar completado
+        self.validar_completada(datos.get("es_pendiente", False), datos.get("completada", False))
+        # El repositorio guarda la nota
+        return self.repositorio.crear(**datos)
 
-    # ------------ Create ------------------
-
-    def create_nota(self, **data) -> Nota:
-
-        # Estado por defecto: activo
-        data.setdefault("nota_estado", "1")
-        return self.repository.create(**data)
-
-    # ------------ Update ------------------
-
-    def update_nota(self, id: int, **data) -> Optional[Nota]:
-        obj = self.repository.get_by_id(id)
-        if not obj:
-            return None  # No existe -> no se puede actualizar
-
-        # Un registro inactivo no se puede actualizar
-        if obj.nota_estado != "1":
-            raise ValueError("El registro está inactivo, no se puede actualizar.")
-
-
-        return self.repository.update(id, **data)
-
-    # ------------ Delete (lógico) ------------------
-
-    def deactivate_nota(self, id: int) -> bool:
-        obj = self.repository.get_by_id(id)
-        if not obj:
-            return False
-        return self.repository.deactivate(id)
+    def actualizar(self, usuario, id, **datos):
+        """
+        Este método sirve para modificar una nota del usuario o completar un pendiente.
+        Devuelve None si la nota no existe o no es suya.
+        """
+        # Se busca la nota actual del usuario
+        existente = self.obtener(usuario, id)
+        if existente is None:
+            return None
+        # La nota no puede cambiarse de viaje
+        self.exigir_mismo_padre(existente, datos, "viaje", "No se puede mover una nota a otro viaje.")
+        # Se valida el resultado final de es_pendiente y completada
+        self.validar_completada(
+            datos.get("es_pendiente", existente.es_pendiente),
+            datos.get("completada", existente.completada),
+        )
+        # El repositorio guarda los cambios
+        return self.repositorio.actualizar(id, **datos)

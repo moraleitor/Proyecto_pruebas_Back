@@ -5,6 +5,15 @@ from apps.gastos.models import Gasto
 
 @admin.register(Gasto)
 class GastoAdmin(admin.ModelAdmin):
-    list_display = ('gasto_id', 'gasto_concepto', 'gasto_monto', 'gasto_fecha', 'gasto_estado')
-    list_display_links = ('gasto_id', 'gasto_concepto')
-    search_fields = ('gasto_concepto',)
+    """
+    Esta clase sirve para consultar y editar gastos desde el panel /admin/.
+    """
+
+    # Columnas que se ven en la lista
+    list_display = ("id_gasto", "descripcion", "categoria", "monto", "fecha", "estado_aprobacion", "activo")
+    # Columnas que funcionan como enlace al detalle
+    list_display_links = ("id_gasto", "descripcion")
+    # Campos por los que se puede buscar
+    search_fields = ("descripcion", "categoria")
+    # Filtro lateral por estado de aprobación
+    list_filter = ("estado_aprobacion",)

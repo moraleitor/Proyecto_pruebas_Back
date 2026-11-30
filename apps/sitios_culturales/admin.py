@@ -5,6 +5,15 @@ from apps.sitios_culturales.models import SitioCultural
 
 @admin.register(SitioCultural)
 class SitioCulturalAdmin(admin.ModelAdmin):
-    list_display = ('sitio_id', 'sitio_nombre', 'sitio_tipo', 'sitio_direccion', 'sitio_estado')
-    list_display_links = ('sitio_id', 'sitio_nombre')
-    search_fields = ('sitio_nombre', 'sitio_tipo',)
+    """
+    Esta clase sirve para consultar y editar sitios culturales desde el panel /admin/.
+    """
+
+    # Columnas que se ven en la lista
+    list_display = ("id_sitio", "nombre", "tipo", "destino", "activo")
+    # Columnas que funcionan como enlace al detalle
+    list_display_links = ("id_sitio", "nombre")
+    # Campos por los que se puede buscar
+    search_fields = ("nombre",)
+    # Filtro lateral por tipo
+    list_filter = ("tipo",)

@@ -1,33 +1,24 @@
-from typing import Optional
-from django.db.models import QuerySet
+"""
+Repositorio de viajes: consultas y escritura sobre la tabla Viaje.
+"""
+
+from common.repositorio_base import RepositorioBase
 from apps.viajes.models import Viaje
 
 
-class ViajesRepository:
-    # Aquí estamos declarando una referencia a la clase del modelo
-    model = Viaje
+class ViajesRepository(RepositorioBase):
+    """
+    Esta clase sirve para:
+    1. Hacer el CRUD de viajes heredando las operaciones del repositorio base.
+    2. Indicar que el dueño de un viaje es el campo usuario.
+    3. Traer el usuario junto con el viaje en una sola consulta.
+    """
 
-    def create(self, **data) -> Viaje:
-        return Viaje.objects.create(**data)
-
-    def update(self, id: int, **data) -> Optional[Viaje]:
-        obj = Viaje.objects.filter(pk=id).first()
-        if not obj:
-            return None
-
-        for field, value in data.items():
-            setattr(obj, field, value)
-
-        obj.save()
-        return obj
-
-    # Método recomendado para "eliminar": cambia el estado del registro a inactivo
-    def deactivate(self, id: int) -> bool:
-        updated = Viaje.objects.filter(pk=id).update(viaje_estado='0')
-        return updated > 0
-
-    def list_viajes(self) -> QuerySet[Viaje]:
-        return self.model.objects.select_related('usuario', 'destino').all()
-
-    def get_by_id(self, id: int) -> Optional[Viaje]:
-        return Viaje.objects.select_related('usuario', 'destino').filter(pk=id).first()
+    # Modelo con el que trabaja este repositorio
+    modelo = Viaje
+    # El viaje pertenece directamente a un usuario
+    ruta_propietario = "usuario"
+    # Se carga el usuario junto con el viaje
+    relaciones = ("usuario",)
+    # Un viaje no depende de otro registro, así que no hay padres que revisar
+    padres_activos = ()

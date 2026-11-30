@@ -1,68 +1,101 @@
-from rest_framework import status
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
+"""
+API de gastos: CRUD, aprobación de gastos pendientes y resumen del presupuesto.
+"""
 
-from apps.gastos.api.serializers.serializers_gastos import GastosSerializer
+from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from common.api_base import CrudApi
+from apps.gastos.api.serializers.serializers_gastos import (
+    DecisionSerializer,
+    GastosSerializer,
+    ResumenPresupuestoSerializer,
+)
 from apps.gastos.service.gastos_service import GastosService
 
 
-class GastoApi(APIView):
+class GastosApi(CrudApi):
+    """
+    Esta clase sirve para exponer el CRUD de gastos.
+    Admite filtrar la lista por viaje: /gastos/?viaje=3
+    Al crear o consultar un gasto también informa si el viaje está en alerta de presupuesto.
+    """
 
+    # Serializer que valida los datos del gasto
+    serializer_class = GastosSerializer
+    # Servicio con las reglas de negocio de los gastos
+    service = GastosService()
+    # Nombre usado en los mensajes de "no encontrado"
+    nombre_recurso = "Gasto"
+    # Filtro permitido en el listado
+    filtros_permitidos = ("viaje",)
+
+    def armar_respuesta(self, objeto):
+        """
+        Este método sirve para agregar a la respuesta del gasto el aviso de alerta
+        del presupuesto (True cuando se usó el 80 % o más).
+        """
+        # Se parte de los datos normales del gasto
+        datos = dict(super().armar_respuesta(objeto))
+        # Se calcula el resumen del viaje al que pertenece el gasto
+        resumen = self.service.resumen_presupuesto(self.request.user, objeto.viaje_id)
+        # Se agrega el aviso de alerta a la respuesta
+        datos["alerta_presupuesto"] = bool(resumen and resumen["alerta"])
+        return datos
+
+
+class GastoDecisionApi(APIView):
+    """
+    Esta clase sirve para que el dueño del viaje apruebe o rechace un gasto pendiente.
+    """
+
+    # Solo usuarios autenticados
     permission_classes = [IsAuthenticated]
 
+    # Servicio con la regla de aprobación
     service = GastosService()
 
-    def get_object(self, id: int):
-        return self.service.get_gasto_id(id)
-
-    def get(self, request, id: int = None):
-        # Sin id -> lista completa
-        if id is None:
-            objetos = self.service.list_gastos()
-            serializer = GastosSerializer(objetos, many=True)
-            return Response(serializer.data, status=status.HTTP_200_OK)
-
-        # Con id -> un solo registro
-        obj = self.get_object(id)
-        if not obj:
-            return Response({"detail": "Gasto no encontrado."}, status=status.HTTP_404_NOT_FOUND)
-
-        serializer = GastosSerializer(obj)
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
-    def post(self, request):
-        serializer = GastosSerializer(data=request.data)
+    def post(self, request, id):
+        """
+        Este método sirve para registrar la decisión: {"decision": "aprobado"} o {"decision": "rechazado"}.
+        """
+        # Se valida que la decisión sea una de las dos permitidas
+        serializer = DecisionSerializer(data=request.data)
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         try:
-            obj = self.service.create_gasto(**serializer.validated_data)
-        except ValueError as e:
-            return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
-
-        return Response(GastosSerializer(obj).data, status=status.HTTP_201_CREATED)
-
-    def put(self, request, id: int):
-        obj = self.get_object(id)
-        if not obj:
+            # El servicio comprueba que sea el dueño y que el gasto esté pendiente
+            gasto = self.service.decidir(request.user, id, serializer.validated_data["decision"])
+        except ValueError as error:
+            return Response({"detail": str(error)}, status=status.HTTP_400_BAD_REQUEST)
+        # Si no apareció el gasto (o no es del usuario) se responde 404
+        if gasto is None:
             return Response({"detail": "Gasto no encontrado."}, status=status.HTTP_404_NOT_FOUND)
+        # Se devuelve el gasto con su nuevo estado
+        return Response(GastosSerializer(gasto).data, status=status.HTTP_200_OK)
 
-        serializer = GastosSerializer(obj, data=request.data)
 
-        if not serializer.is_valid():
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-        try:
-            updated = self.service.update_gasto(id, **serializer.validated_data)
-        except ValueError as e:
-            return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+class ResumenPresupuestoApi(APIView):
+    """
+    Esta clase sirve para consultar el estado del presupuesto de un viaje.
+    """
 
-        if not updated:
-            return Response({"detail": "Gasto no encontrado."}, status=status.HTTP_404_NOT_FOUND)
+    # Solo usuarios autenticados
+    permission_classes = [IsAuthenticated]
 
-        return Response(GastosSerializer(updated).data, status=status.HTTP_200_OK)
+    # Servicio que calcula el resumen
+    service = GastosService()
 
-    def delete(self, request, id: int):
-        deleted = self.service.deactivate_gasto(id)
-        if not deleted:
-            return Response({"detail": "Gasto no encontrado."}, status=status.HTTP_404_NOT_FOUND)
-        return Response(status=status.HTTP_204_NO_CONTENT)
+    def get(self, request, id_viaje):
+        """
+        Este método sirve para devolver total ejecutado, porcentaje, alerta,
+        totales por categoría y gasto promedio diario.
+        """
+        # El servicio devuelve None si el viaje no existe o no es del usuario
+        resumen = self.service.resumen_presupuesto(request.user, id_viaje)
+        if resumen is None:
+            return Response({"detail": "Viaje no encontrado."}, status=status.HTTP_404_NOT_FOUND)
+        # Se da formato al resumen y se responde
+        return Response(ResumenPresupuestoSerializer(resumen).data, status=status.HTTP_200_OK)

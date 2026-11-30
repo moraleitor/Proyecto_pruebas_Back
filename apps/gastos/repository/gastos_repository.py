@@ -1,33 +1,60 @@
-from typing import Optional
-from django.db.models import QuerySet
+"""
+Repositorio de gastos: consultas y escritura sobre la tabla Gasto,
+incluyendo las sumas que necesita el seguimiento del presupuesto.
+"""
+
+from decimal import Decimal
+
+from django.db.models import Sum  # función de agregación que suma una columna
+
+from common.repositorio_base import RepositorioBase
 from apps.gastos.models import Gasto
 
 
-class GastosRepository:
-    # Aquí estamos declarando una referencia a la clase del modelo
-    model = Gasto
+class GastosRepository(RepositorioBase):
+    """
+    Esta clase sirve para:
+    1. Hacer el CRUD de gastos heredando las operaciones del repositorio base.
+    2. Sumar los gastos de un viaje según su estado de aprobación.
+    3. Sumar los gastos aprobados de un viaje por categoría.
+    """
 
-    def create(self, **data) -> Gasto:
-        return Gasto.objects.create(**data)
+    # Modelo con el que trabaja este repositorio
+    modelo = Gasto
+    # El dueño del gasto es el dueño de su viaje
+    ruta_propietario = "viaje__usuario"
+    # Se carga el viaje junto con el gasto
+    relaciones = ("viaje",)
+    # Si el viaje está inactivo, el gasto tampoco se muestra
+    padres_activos = ("viaje__activo",)
 
-    def update(self, id: int, **data) -> Optional[Gasto]:
-        obj = Gasto.objects.filter(pk=id).first()
-        if not obj:
-            return None
+    def sumar_por_estado(self, id_viaje, estado, excluir_id=None):
+        """
+        Este método sirve para sumar los montos de los gastos activos de un viaje
+        que tengan cierto estado. Se puede excluir un gasto (útil al editarlo).
+        Devuelve 0 cuando no hay gastos.
+        """
+        # Se parte de los gastos activos del viaje con el estado pedido
+        consulta = Gasto.objects.filter(viaje_id=id_viaje, activo=True, estado_aprobacion=estado)
+        # Si se indicó un gasto a excluir, se saca de la suma
+        if excluir_id is not None:
+            consulta = consulta.exclude(pk=excluir_id)
+        # aggregate devuelve un diccionario con la suma; puede ser None si no hay filas
+        total = consulta.aggregate(total=Sum("monto"))["total"]
+        # Si no había gastos, el total es cero
+        return total or Decimal("0")
 
-        for field, value in data.items():
-            setattr(obj, field, value)
-
-        obj.save()
-        return obj
-
-    # Método recomendado para "eliminar": cambia el estado del registro a inactivo
-    def deactivate(self, id: int) -> bool:
-        updated = Gasto.objects.filter(pk=id).update(gasto_estado='0')
-        return updated > 0
-
-    def list_gastos(self) -> QuerySet[Gasto]:
-        return self.model.objects.select_related('viaje').all()
-
-    def get_by_id(self, id: int) -> Optional[Gasto]:
-        return Gasto.objects.select_related('viaje').filter(pk=id).first()
+    def sumar_por_categoria(self, id_viaje, estado):
+        """
+        Este método sirve para obtener, por cada categoría, la suma de los gastos
+        activos de un viaje que tengan cierto estado.
+        """
+        # values + annotate agrupa por categoría y suma los montos de cada grupo
+        filas = (
+            Gasto.objects.filter(viaje_id=id_viaje, activo=True, estado_aprobacion=estado)
+            .values("categoria")
+            .annotate(total=Sum("monto"))
+            .order_by("categoria")
+        )
+        # Se devuelve una lista de diccionarios {categoria, total}
+        return list(filas)
