@@ -1,0 +1,73 @@
+# TravelMate - Backend
+
+API REST de TravelMate hecha con Django REST Framework, PostgreSQL y autenticación JWT.
+Permite organizar viajes, destinos, actividades, gastos (con control de presupuesto),
+sitios culturales y notas o pendientes. Cada usuario solo ve y modifica su propia información.
+
+## Estructura
+
+```
+config/            Configuración de Django y rutas principales
+common/            Clases base (api, servicio, repositorio) y validadores con regex
+apps/<modulo>/
+    api/           Vistas HTTP (api/serializers/ valida el formato de los datos)
+    service/       Reglas de negocio
+    repository/    Consultas a la base de datos
+    models.py      Tablas
+tests/
+    unit/          Pruebas unitarias (12)
+    integration/   Pruebas de integración por HTTP (5)
+```
+
+Flujo de una petición: `api -> serializer -> service -> repository -> modelo`.
+
+## Puesta en marcha
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Sin variables de entorno se usa SQLite. Para PostgreSQL se definen:
+
+```bash
+export DB_NAME=db_travelmate DB_USER=postgres DB_PASSWORD=... DB_HOST=localhost DB_PORT=5432
+```
+
+Otras variables opcionales: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`.
+
+## Pruebas
+
+```bash
+python manage.py test
+```
+
+## Endpoints
+
+Todas las rutas, salvo el registro y el login, exigen el encabezado `Authorization: Bearer <token>`.
+
+| Módulo | Ruta | Métodos |
+|---|---|---|
+| Registro | `/usuarios/registro/` | POST |
+| Login | `/usuarios/login/` | POST |
+| Renovar token | `/usuarios/token/refresh/` | POST |
+| Perfil | `/usuarios/perfil/` | GET, PUT, PATCH, DELETE |
+| Viajes | `/viajes/` y `/viajes/<id>/` | GET, POST / GET, PUT, PATCH, DELETE |
+| Destinos | `/destinos/` y `/destinos/<id>/` | igual que viajes (filtro `?viaje=`) |
+| Actividades | `/actividades/` y `/actividades/<id>/` | igual que viajes (filtro `?viaje=`) |
+| Gastos | `/gastos/` y `/gastos/<id>/` | igual que viajes (filtro `?viaje=`) |
+| Decisión de gasto | `/gastos/<id>/decision/` | POST `{"decision": "aprobado" \| "rechazado"}` |
+| Resumen de presupuesto | `/gastos/resumen/<id_viaje>/` | GET |
+| Sitios culturales | `/sitios_culturales/` y `/sitios_culturales/<id>/` | igual que viajes (filtro `?destino=`) |
+| Notas | `/notas/` y `/notas/<id>/` | igual que viajes (filtro `?viaje=`) |
+
+`DELETE` es siempre un borrado lógico: el registro queda con `activo = false` y deja de aparecer.
+
+## Reglas de negocio principales
+
+- Las contraseñas se guardan con hash; usuario, correo, celular y textos se validan con expresiones regulares.
+- La fecha final de un viaje no puede ser anterior a la inicial. El estado avanza de planeado a en curso y luego a finalizado (se puede cancelar mientras no esté finalizado).
+- Las actividades deben quedar dentro de las fechas del viaje, y no se crean actividades ni gastos en viajes finalizados o cancelados.
+- Un gasto que haga superar el presupuesto queda pendiente hasta que el dueño del viaje lo apruebe o lo rechace. Solo los gastos aprobados cuentan en el total ejecutado.
+- El resumen del presupuesto avisa cuando se llega al 80 % y calcula el total por categoría y el gasto promedio diario (total aprobado dividido entre los días del viaje).
