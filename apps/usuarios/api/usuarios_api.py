@@ -1,68 +1,117 @@
-from rest_framework import status
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
+"""
+API de usuarios: registro, inicio de sesión (JWT) y perfil de la persona autenticada.
+"""
 
-from apps.usuarios.api.serializers.serializers_usuarios import UsuariosSerializer
+from rest_framework import status
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from rest_framework_simplejwt.views import TokenObtainPairView
+
+from apps.usuarios.api.serializers.serializers_usuarios import (
+    LoginSerializer,
+    PerfilSerializer,
+    RegistroSerializer,
+)
 from apps.usuarios.service.usuarios_service import UsuariosService
 
 
-class UsuarioApi(APIView):
+class RegistroApi(APIView):
+    """
+    Esta clase sirve para:
+    1. Permitir que una persona nueva se registre sin estar autenticada.
+    2. Validar el formato de sus datos con el serializer.
+    3. Delegar al servicio la regla de usuario y correo únicos.
+    """
 
-    permission_classes = [IsAuthenticated]
+    # El registro es público: nadie tiene token todavía
+    permission_classes = [AllowAny]
 
+    # Servicio compartido por todas las peticiones de esta vista
     service = UsuariosService()
 
-    def get_object(self, id: int):
-        return self.service.get_usuario_id(id)
-
-    def get(self, request, id: int = None):
-        # Sin id -> lista completa
-        if id is None:
-            objetos = self.service.list_usuarios()
-            serializer = UsuariosSerializer(objetos, many=True)
-            return Response(serializer.data, status=status.HTTP_200_OK)
-
-        # Con id -> un solo registro
-        obj = self.get_object(id)
-        if not obj:
-            return Response({"detail": "Usuario no encontrado."}, status=status.HTTP_404_NOT_FOUND)
-
-        serializer = UsuariosSerializer(obj)
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
     def post(self, request):
-        serializer = UsuariosSerializer(data=request.data)
+        """
+        Este método sirve para crear la cuenta y devolver los datos públicos del usuario.
+        """
+        # Se valida el formato de los datos recibidos
+        serializer = RegistroSerializer(data=request.data)
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         try:
-            obj = self.service.create_usuario(**serializer.validated_data)
-        except ValueError as e:
-            return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+            # El servicio comprueba duplicados y crea la cuenta con la contraseña cifrada
+            nuevo = self.service.registrar(**serializer.validated_data)
+        except ValueError as error:
+            return Response({"detail": str(error)}, status=status.HTTP_400_BAD_REQUEST)
+        # Se responde con los datos del perfil (sin contraseña)
+        return Response(PerfilSerializer(nuevo).data, status=status.HTTP_201_CREATED)
 
-        return Response(UsuariosSerializer(obj).data, status=status.HTTP_201_CREATED)
 
-    def put(self, request, id: int):
-        obj = self.get_object(id)
-        if not obj:
-            return Response({"detail": "Usuario no encontrado."}, status=status.HTTP_404_NOT_FOUND)
+class LoginApi(TokenObtainPairView):
+    """
+    Esta clase sirve para iniciar sesión: recibe usuario y password y
+    devuelve los tokens JWT (access y refresh) junto con los datos del usuario.
+    """
 
-        serializer = UsuariosSerializer(obj, data=request.data)
+    # La vista es pública porque aquí es donde se obtiene el token
+    permission_classes = [AllowAny]
+    # Serializer que valida las credenciales y arma la respuesta
+    serializer_class = LoginSerializer
 
+
+class PerfilApi(APIView):
+    """
+    Esta clase sirve para:
+    1. Consultar el perfil de la persona autenticada.
+    2. Actualizar su correo, nombre o celular.
+    3. Dar de baja su cuenta con borrado lógico.
+    """
+
+    # Solo la persona autenticada puede ver o cambiar su perfil
+    permission_classes = [IsAuthenticated]
+
+    # Servicio compartido por todas las peticiones de esta vista
+    service = UsuariosService()
+
+    def get(self, request):
+        """
+        Este método sirve para devolver los datos del perfil.
+        """
+        # request.user es la persona que envió el token
+        perfil = self.service.obtener_perfil(request.user)
+        return Response(PerfilSerializer(perfil).data, status=status.HTTP_200_OK)
+
+    def actualizar(self, request, parcial):
+        """
+        Este método sirve para PUT y PATCH: valida y guarda los cambios del perfil.
+        """
+        # El serializer valida los datos nuevos contra el usuario actual
+        serializer = PerfilSerializer(request.user, data=request.data, partial=parcial)
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         try:
-            updated = self.service.update_usuario(id, **serializer.validated_data)
-        except ValueError as e:
-            return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+            # El servicio revisa que el correo no sea de otra cuenta y guarda
+            perfil = self.service.actualizar_perfil(request.user, **serializer.validated_data)
+        except ValueError as error:
+            return Response({"detail": str(error)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(PerfilSerializer(perfil).data, status=status.HTTP_200_OK)
 
-        if not updated:
-            return Response({"detail": "Usuario no encontrado."}, status=status.HTTP_404_NOT_FOUND)
+    def put(self, request):
+        """
+        Este método sirve para reemplazar los datos editables del perfil.
+        """
+        return self.actualizar(request, parcial=False)
 
-        return Response(UsuariosSerializer(updated).data, status=status.HTTP_200_OK)
+    def patch(self, request):
+        """
+        Este método sirve para cambiar solo algunos datos del perfil.
+        """
+        return self.actualizar(request, parcial=True)
 
-    def delete(self, request, id: int):
-        deleted = self.service.deactivate_usuario(id)
-        if not deleted:
-            return Response({"detail": "Usuario no encontrado."}, status=status.HTTP_404_NOT_FOUND)
+    def delete(self, request):
+        """
+        Este método sirve para desactivar la cuenta (borrado lógico).
+        """
+        # La cuenta queda inactiva y ya no puede iniciar sesión
+        self.service.desactivar_cuenta(request.user)
         return Response(status=status.HTTP_204_NO_CONTENT)
