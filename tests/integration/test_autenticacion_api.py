@@ -1,3 +1,5 @@
+#test_autenticacion_api.py: Verificación de la comunicación entre las capas.
+
 """
 Prueba de integración de la autenticación: registro, login con JWT y perfil.
 """
