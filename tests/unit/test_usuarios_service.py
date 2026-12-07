@@ -1,9 +1,12 @@
+#test_usuarios_service.py:  Verificación de las reglas de negocio.
+
 """
 Pruebas unitarias del servicio de usuarios (registro).
 """
 
 from django.test import TestCase  # clase de pruebas con base de datos temporal
 
+from apps.models.usuario_model import Usuario
 from apps.service.usuarios_service.usuarios_service import UsuariosService
 
 
@@ -43,3 +46,21 @@ class UsuariosServiceTests(TestCase):
         # Una segunda cuenta con el mismo correo en mayúsculas debe ser rechazada
         with self.assertRaises(ValueError):
             self.servicio.registrar(usuario="otra_01", correo="ANA@example.com", password="clave12345")
+
+    def test_rechaza_usuario_repetido(self):
+        self.servicio.registrar(usuario="ana_01",
+        correo="ana@example.com", password="clave12345")
+        with self.assertRaises(ValueError):
+             self.servicio.registrar(usuario="ANA_01",
+            correo="otra@example.com", password="clave12345")
+             self.assertEqual(Usuario.objects.count(), 1)
+
+    def test_rechaza_correo_ajeno_en_perfil(self):
+            ana = self.servicio.registrar(usuario="ana_01",
+        correo="ana@example.com", password="clave12345")
+            self.servicio.registrar(usuario="beto_01",
+        correo="beto@example.com", password="clave12345")
+            with self.assertRaises(ValueError):
+                 self.servicio.actualizar_perfil(ana, correo="BETO@example.com")
+            ana.refresh_from_db()
+            self.assertEqual(ana.correo, "ana@example.com")
