@@ -1,9 +1,12 @@
+#usuario_model.py: Contine Campos, tipos de datos y restricciones de unicidad.
+
 """
 Modelo de la tabla Usuario.
 
 TravelMate usa este modelo como usuario de Django: con él se registran las
 personas, inician sesión (JWT) y se identifica a quién pertenece cada viaje.
 """
+
 
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
