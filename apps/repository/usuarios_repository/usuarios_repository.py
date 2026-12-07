@@ -1,3 +1,5 @@
+#usuarios_repository.py: Consultas y almacenamiento de usuarios.
+
 """
 Repositorio de usuarios: único lugar que consulta y guarda en la tabla Usuario.
 """

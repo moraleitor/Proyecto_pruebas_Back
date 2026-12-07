@@ -1,3 +1,5 @@
+#usuarios_api.py: Solicitudes HTTP y respuestas.
+
 """
 API de usuarios: registro, inicio de sesión (JWT) y perfil de la persona autenticada.
 """

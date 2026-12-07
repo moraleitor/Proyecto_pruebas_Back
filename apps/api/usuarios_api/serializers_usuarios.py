@@ -1,3 +1,5 @@
+#serializers_usuarios.py: Validación de los datos recibidos.
+
 """
 Serializers de usuarios: validan el formato de los datos y definen qué se devuelve.
 Aquí solo se revisa el formato (con expresiones regulares); las reglas de
