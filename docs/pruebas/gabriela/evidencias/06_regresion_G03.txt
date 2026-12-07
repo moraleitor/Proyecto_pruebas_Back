@@ -74,7 +74,7 @@ test_usuario_acepta_validos_y_rechaza_invalidos (tests.unit.test_validadores.Val
 Este método sirve para comprobar que el usuario acepte letras, números y ... ok
 
 ----------------------------------------------------------------------
-Ran 28 tests in 37.484s
+Ran 28 tests in 49.928s
 
 OK
 Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

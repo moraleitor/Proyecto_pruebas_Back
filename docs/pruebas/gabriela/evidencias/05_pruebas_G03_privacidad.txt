@@ -32,7 +32,7 @@ test_usuario_no_puede_eliminar_actividad_ajena (tests.integration.test_privacida
 test_usuario_no_puede_modificar_actividad_ajena (tests.integration.test_privacidad_api.PrivacidadApiTests.test_usuario_no_puede_modificar_actividad_ajena) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 12.386s
+Ran 4 tests in 12.014s
 
 OK
 Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
