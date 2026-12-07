@@ -48,12 +48,26 @@ class UsuariosServiceTests(TestCase):
             self.servicio.registrar(usuario="otra_01", correo="ANA@example.com", password="clave12345")
 
     def test_rechaza_usuario_repetido(self):
-        self.servicio.registrar(usuario="ana_01",
-        correo="ana@example.com", password="clave12345")
+        """
+        Comprueba que no se permita registrar un nombre
+        de usuario repetido y que no se cree otra cuenta.
+        """
+
+        self.servicio.registrar(
+            usuario="ana_01",
+            correo="ana@example.com",
+            password="clave12345"
+        )
+
         with self.assertRaises(ValueError):
-             self.servicio.registrar(usuario="ANA_01",
-            correo="otra@example.com", password="clave12345")
-             self.assertEqual(Usuario.objects.count(), 1)
+            self.servicio.registrar(
+                usuario="ANA_01",
+                correo="otra@example.com",
+                password="clave12345"
+            )
+
+        # Esta comprobación debe estar fuera del assertRaises.
+        self.assertEqual(Usuario.objects.count(), 1)
 
     def test_rechaza_correo_ajeno_en_perfil(self):
             ana = self.servicio.registrar(usuario="ana_01",
