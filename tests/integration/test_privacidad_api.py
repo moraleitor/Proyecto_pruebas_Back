@@ -44,3 +44,134 @@ class PrivacidadApiTests(ApiTestCase):
         detalle = ana.get(f"/viajes/{id_viaje}/")
         self.assertEqual(detalle.status_code, 200)
         self.assertEqual(detalle.data["nombre"], "Viaje a Cartagena")
+
+    def test_usuario_no_puede_consultar_actividad_ajena(self):
+        
+        #Comprueba que una actividad solamente pueda
+        #ser consultada por el propietario del viaje.
+
+        ana = self.cliente_de("ana_01")
+        beto = self.cliente_de("beto_01")
+
+        id_viaje = self.crear_viaje_api(ana)["id_viaje"]
+
+        actividad = ana.post(
+            "/actividades/",
+            {
+                "viaje": id_viaje,
+                "nombre": "Tour guiado",
+                "fecha": "2026-12-12",
+                "hora": "09:00:00",
+            },
+            format="json",
+        )
+
+        self.assertEqual(
+            actividad.status_code, 201, actividad.data
+        )
+
+        id_actividad = actividad.data["id_actividad"]
+
+        respuesta = beto.get(
+            f"/actividades/{id_actividad}/"
+        )
+
+        self.assertEqual(
+            respuesta.status_code, 404, respuesta.data
+        )
+
+        # La propietaria debe conservar el acceso.
+        detalle = ana.get(
+            f"/actividades/{id_actividad}/"
+        )
+
+        self.assertEqual(detalle.status_code, 200)
+
+
+    def test_usuario_no_puede_modificar_actividad_ajena(self):
+        
+        #Comprueba que otro usuario no pueda modificar
+        #una actividad que no le pertenece.
+
+        ana = self.cliente_de("ana_01")
+        beto = self.cliente_de("beto_01")
+
+        id_viaje = self.crear_viaje_api(ana)["id_viaje"]
+
+        actividad = ana.post(
+            "/actividades/",
+            {
+                "viaje": id_viaje,
+                "nombre": "Tour guiado",
+                "fecha": "2026-12-12",
+                "hora": "09:00:00",
+            },
+            format="json",
+        )
+
+        self.assertEqual(
+            actividad.status_code, 201, actividad.data
+        )
+
+        id_actividad = actividad.data["id_actividad"]
+
+        intento = beto.patch(
+            f"/actividades/{id_actividad}/",
+            {"nombre": "Actividad modificada"},
+            format="json",
+        )
+
+        self.assertEqual(
+            intento.status_code, 404, intento.data
+        )
+
+        # Comprobar que la información sigue intacta.
+        detalle = ana.get(
+            f"/actividades/{id_actividad}/"
+        )
+
+        self.assertEqual(detalle.status_code, 200)
+        self.assertEqual(
+            detalle.data["nombre"], "Tour guiado"
+        )
+
+
+    def test_usuario_no_puede_eliminar_actividad_ajena(self):
+        
+        #Comprueba que otro usuario no pueda eliminar
+        #las actividades del propietario del viaje.
+
+        ana = self.cliente_de("ana_01")
+        beto = self.cliente_de("beto_01")
+
+        id_viaje = self.crear_viaje_api(ana)["id_viaje"]
+
+        actividad = ana.post(
+            "/actividades/",
+            {
+                "viaje": id_viaje,
+                "nombre": "Tour guiado",
+                "fecha": "2026-12-12",
+                "hora": "09:00:00",
+            },
+            format="json",
+        )
+
+        self.assertEqual(
+            actividad.status_code, 201, actividad.data
+        )
+
+        id_actividad = actividad.data["id_actividad"]
+
+        intento = beto.delete(
+            f"/actividades/{id_actividad}/"
+        )
+
+        self.assertEqual(intento.status_code, 404)
+
+        # La actividad debe continuar disponible.
+        detalle = ana.get(
+            f"/actividades/{id_actividad}/"
+        )
+
+        self.assertEqual(detalle.status_code, 200)
