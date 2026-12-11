@@ -48,6 +48,8 @@ class ModulosApiTests(ApiTestCase):
             format="json",
         )
         self.assertEqual(sitio.status_code, 201, sitio.data)
+        # El sitio también informa el viaje de su destino (el frontend lo usa para filtrar)
+        self.assertIn("viaje", sitio.data)
         # Un tipo que no está entre los cuatro permitidos se rechaza
         tipo_malo = ana.post(
             "/sitios_culturales/",

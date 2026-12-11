@@ -25,11 +25,13 @@ class SitiosCulturalesSerializer(serializers.ModelSerializer):
     tipo = serializers.ChoiceField(choices=SitioCultural.TIPOS)
     # Descripción opcional
     descripcion = serializers.CharField(required=False, allow_blank=True)
+    # Id del viaje al que pertenece el destino del sitio (solo lectura, lo usa el frontend para filtrar)
+    viaje = serializers.IntegerField(source="destino.viaje_id", read_only=True)
 
     class Meta:
         # Modelo que se serializa
         model = SitioCultural
         # Campos que se muestran y reciben
-        fields = ["id_sitio", "destino", "nombre", "tipo", "descripcion", "activo"]
+        fields = ["id_sitio", "viaje", "destino", "nombre", "tipo", "descripcion", "activo"]
         # El id y la marca de borrado lógico los controla el sistema
         read_only_fields = ["id_sitio", "activo"]
