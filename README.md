@@ -34,13 +34,15 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Sin variables de entorno se usa SQLite. Para PostgreSQL se definen:
+## Bases de datos
 
-```bash
-export DB_NAME=db_travelmate DB_USER=postgres DB_PASSWORD=... DB_HOST=localhost DB_PORT=5432
-```
+El proyecto puede trabajar con tres bases, según las variables de entorno (se pueden poner en un archivo `.env`; hay un ejemplo en `.env.example`):
 
-Otras variables opcionales: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`.
+1. **SQLite** (por defecto): no necesita nada, sirve para desarrollar y probar.
+2. **PostgreSQL local**: define `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` y `DB_PORT`. Con Docker: `docker compose up -d` levanta una base lista con esos datos (`travelmate` / `postgres` / `postgres`).
+3. **Supabase** (PostgreSQL en la nube): define `SUPABASE_DB_HOST`, `SUPABASE_DB_USER` y `SUPABASE_DB_PASSWORD`. La contraseña se crea en Supabase > Project Settings > Database. Para crear las tablas allí: `python manage.py migrate --database=supabase`. Si además defines `USAR_SUPABASE=True`, toda la API trabaja sobre Supabase y los datos quedan en vivo en la nube.
+
+Otras variables opcionales: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS` (por defecto acepta `localhost` y `127.0.0.1` en los puertos 5173 y 3000).
 
 ## Pruebas
 
