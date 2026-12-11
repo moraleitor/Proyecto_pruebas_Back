@@ -175,15 +175,23 @@ else:
 # Segunda base ("supabase"): PostgreSQL en la nube. Solo se activa si se define
 # SUPABASE_DB_HOST. Se usa con: manage.py migrate --database=supabase
 if os.environ.get("SUPABASE_DB_HOST"):
+    _host_supabase = os.environ["SUPABASE_DB_HOST"]
+    _usuario_supabase = os.environ.get("SUPABASE_DB_USER", "postgres")
+    # Referencia del proyecto en Supabase (es la parte de la URL del proyecto)
+    _ref_supabase = os.environ.get("SUPABASE_PROJECT_REF", "aznphsqnccgjuujdzitd")
+    # El "pooler" de Supabase (funciona en redes sin IPv6) pide que el usuario
+    # sea postgres.<ref>; si se dejó solo "postgres", se completa automáticamente.
+    if "pooler.supabase.com" in _host_supabase and "." not in _usuario_supabase:
+        _usuario_supabase = f"{_usuario_supabase}.{_ref_supabase}"
     DATABASES["supabase"] = {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": os.environ.get("SUPABASE_DB_NAME", "postgres"),
-        "USER": os.environ.get("SUPABASE_DB_USER", "postgres"),
+        "USER": _usuario_supabase,
         "PASSWORD": os.environ.get("SUPABASE_DB_PASSWORD", ""),
-        "HOST": os.environ["SUPABASE_DB_HOST"],
+        "HOST": _host_supabase,
         "PORT": os.environ.get("SUPABASE_DB_PORT", "5432"),
-        # Supabase exige conexión cifrada
-        "OPTIONS": {"sslmode": "require"},
+        # Supabase exige conexión cifrada; si no conecta en 10 s, avisa con error
+        "OPTIONS": {"sslmode": "require", "connect_timeout": 10},
     }
 
 # Si se define USAR_SUPABASE=True, la API completa usa la base de Supabase

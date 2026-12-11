@@ -40,7 +40,7 @@ El proyecto puede trabajar con tres bases, según las variables de entorno (se p
 
 1. **SQLite** (por defecto): no necesita nada, sirve para desarrollar y probar.
 2. **PostgreSQL local**: define `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` y `DB_PORT`. Con Docker: `docker compose up -d` levanta una base lista con esos datos (`travelmate` / `postgres` / `postgres`).
-3. **Supabase** (PostgreSQL en la nube): define `SUPABASE_DB_HOST`, `SUPABASE_DB_USER` y `SUPABASE_DB_PASSWORD`. La contraseña se crea en Supabase > Project Settings > Database. Para crear las tablas allí: `python manage.py migrate --database=supabase`. Si además defines `USAR_SUPABASE=True`, toda la API trabaja sobre Supabase y los datos quedan en vivo en la nube.
+3. **Supabase** (PostgreSQL en la nube): define `SUPABASE_DB_HOST`, `SUPABASE_DB_USER` y `SUPABASE_DB_PASSWORD`. La contraseña se crea en Supabase > Project Settings > Database. Si tu red no tiene IPv6 y aparece el error `failed to resolve host`, usa como host el del *Session pooler* (botón **Connect** de Supabase, algo como `aws-0-us-east-1.pooler.supabase.com`); el usuario se completa solo como `postgres.<ref>`. Para crear las tablas allí: `python manage.py migrate --database=supabase`; para probar la conexión de verdad: `python manage.py showmigrations --database=supabase`. Si además defines `USAR_SUPABASE=True`, toda la API trabaja sobre Supabase y los datos quedan en vivo en la nube.
 
 Otras variables opcionales: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS` (por defecto acepta `localhost` y `127.0.0.1` en los puertos 5173 y 3000).
 
