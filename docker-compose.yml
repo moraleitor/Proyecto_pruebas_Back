@@ -1,0 +1,15 @@
+# Levanta PostgreSQL local para TravelMate: docker compose up -d
+services:
+  db:
+    image: postgres:16
+    container_name: travelmate_db
+    environment:
+      POSTGRES_DB: travelmate
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - travelmate_datos:/var/lib/postgresql/data
+volumes:
+  travelmate_datos:

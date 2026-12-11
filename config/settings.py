@@ -14,6 +14,27 @@ from pathlib import Path  # manejo de rutas de archivos
 # Carpeta raíz del proyecto (la que contiene manage.py)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+def _cargar_env():
+    """
+    Esta función sirve para leer el archivo .env (si existe) y dejar sus valores
+    como variables de entorno, sin necesitar ninguna librería extra.
+    """
+    ruta = BASE_DIR / ".env"
+    if not ruta.exists():
+        return
+    for linea in ruta.read_text(encoding="utf-8").splitlines():
+        linea = linea.strip()
+        # Se ignoran líneas vacías, comentarios y líneas sin "="
+        if not linea or linea.startswith("#") or "=" not in linea:
+            continue
+        clave, valor = linea.split("=", 1)
+        # Las variables que ya vienen del sistema tienen prioridad
+        os.environ.setdefault(clave.strip(), valor.strip().strip('"').strip("'"))
+
+
+_cargar_env()
+
 # Clave secreta de Django: en producción se define con la variable DJANGO_SECRET_KEY
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
@@ -73,11 +94,14 @@ SIMPLE_JWT = {
 # CORS: orígenes del frontend que pueden consultar la API
 # ---------------------------------------------------------------------------
 
-# Por defecto se permiten los puertos habituales de React (Vite y Create React App)
+# Por defecto se permiten los puertos habituales de React (Vite y Create React App),
+# tanto con localhost como con 127.0.0.1
 CORS_ALLOWED_ORIGINS = [
     origen
     for origen in os.environ.get(
-        "CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000"
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://localhost:3000,"
+        "http://127.0.0.1:5173,http://127.0.0.1:3000",
     ).split(",")
     if origen
 ]
@@ -123,8 +147,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Base de datos
 # ---------------------------------------------------------------------------
 
-# Si existe la variable DB_NAME se usa PostgreSQL con las credenciales del entorno;
-# si no, se usa SQLite para poder desarrollar y probar sin instalar nada más.
+# Base principal ("default"): si existe DB_NAME se usa PostgreSQL con las credenciales
+# del entorno; si no, se usa SQLite para poder desarrollar y probar sin instalar nada.
 if os.environ.get("DB_NAME"):
     DATABASES = {
         "default": {
@@ -147,6 +171,25 @@ else:
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
+
+# Segunda base ("supabase"): PostgreSQL en la nube. Solo se activa si se define
+# SUPABASE_DB_HOST. Se usa con: manage.py migrate --database=supabase
+if os.environ.get("SUPABASE_DB_HOST"):
+    DATABASES["supabase"] = {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ.get("SUPABASE_DB_NAME", "postgres"),
+        "USER": os.environ.get("SUPABASE_DB_USER", "postgres"),
+        "PASSWORD": os.environ.get("SUPABASE_DB_PASSWORD", ""),
+        "HOST": os.environ["SUPABASE_DB_HOST"],
+        "PORT": os.environ.get("SUPABASE_DB_PORT", "5432"),
+        # Supabase exige conexión cifrada
+        "OPTIONS": {"sslmode": "require"},
+    }
+
+# Si se define USAR_SUPABASE=True, la API completa usa la base de Supabase
+# como base principal (así el backend queda "live" sobre la nube).
+if os.environ.get("USAR_SUPABASE") == "True" and "supabase" in DATABASES:
+    DATABASES["default"] = DATABASES["supabase"]
 
 # ---------------------------------------------------------------------------
 # Validación de contraseñas (la usa el panel de administración)
