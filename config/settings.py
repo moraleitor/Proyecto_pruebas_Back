@@ -8,6 +8,7 @@ que no queden escritos en el repositorio.
 """
 
 import os  # permite leer variables de entorno
+import sys  # permite saber con qué comando se arrancó (por ejemplo "test")
 from datetime import timedelta  # se usa para definir la duración de los tokens
 from pathlib import Path  # manejo de rutas de archivos
 
@@ -196,7 +197,12 @@ if os.environ.get("SUPABASE_DB_HOST"):
 
 # Si se define USAR_SUPABASE=True, la API completa usa la base de Supabase
 # como base principal (así el backend queda "live" sobre la nube).
-if os.environ.get("USAR_SUPABASE") == "True" and "supabase" in DATABASES:
+# Los tests nunca usan Supabase: así no se crean ni se borran datos en la nube.
+if (
+    os.environ.get("USAR_SUPABASE") == "True"
+    and "supabase" in DATABASES
+    and "test" not in sys.argv
+):
     DATABASES["default"] = DATABASES["supabase"]
 
 # ---------------------------------------------------------------------------
