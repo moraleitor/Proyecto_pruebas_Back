@@ -67,3 +67,24 @@ class AutenticacionApiTests(ApiTestCase):
         cambio = autenticado.patch("/usuarios/perfil/", {"nombre": "Ana María"}, format="json")
         self.assertEqual(cambio.status_code, 200)
         self.assertEqual(cambio.data["nombre"], "Ana María")
+
+    def test_registro_y_login_ignoran_un_token_viejo(self):
+        """
+        Este método sirve para comprobar que un token vencido o inválido guardado
+        en el navegador no impide registrarse ni iniciar sesión.
+        """
+        # Cliente que manda un token inválido, como un navegador con sesión vieja
+        viejo = APIClient()
+        viejo.credentials(HTTP_AUTHORIZATION="Bearer token.viejo.invalido")
+        datos = {
+            "usuario": "tin_01",
+            "correo": "tin@example.com",
+            "password": "clave12345",
+            "nombre": "Tin Anton",
+            "celular": "3001234567",
+        }
+        # El registro responde 201 aunque el token sea inválido
+        self.assertEqual(viejo.post("/usuarios/registro/", datos, format="json").status_code, 201)
+        # El login también responde 200 con el mismo token inválido
+        login = viejo.post("/usuarios/login/", {"usuario": "tin_01", "password": "clave12345"}, format="json")
+        self.assertEqual(login.status_code, 200, login.data)

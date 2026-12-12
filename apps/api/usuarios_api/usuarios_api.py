@@ -26,6 +26,8 @@ class RegistroApi(APIView):
 
     # El registro es público: nadie tiene token todavía
     permission_classes = [AllowAny]
+    # No se lee el token: si el navegador manda uno viejo, no debe bloquear el registro
+    authentication_classes = []
 
     # Servicio compartido por todas las peticiones de esta vista
     service = UsuariosService()
@@ -55,6 +57,8 @@ class LoginApi(TokenObtainPairView):
 
     # La vista es pública porque aquí es donde se obtiene el token
     permission_classes = [AllowAny]
+    # No se lee el token: un token viejo no debe impedir iniciar sesión
+    authentication_classes = []
     # Serializer que valida las credenciales y arma la respuesta
     serializer_class = LoginSerializer
 
