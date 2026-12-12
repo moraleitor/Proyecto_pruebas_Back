@@ -1,3 +1,5 @@
+#usuarios_service.py: Reglas de negocio del registro y actualización del perfil.
+
 """
 Servicio de usuarios: reglas de negocio del registro y del perfil.
 """
