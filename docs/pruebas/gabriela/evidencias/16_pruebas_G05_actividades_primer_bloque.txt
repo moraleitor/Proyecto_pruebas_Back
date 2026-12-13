@@ -37,7 +37,7 @@ test_rechaza_fecha_fuera_del_viaje (tests.unit.test_actividades_service.Activida
 Este método sirve para comprobar que la actividad deba estar dentro ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 3.660s
+Ran 5 tests in 6.004s
 
 OK
 Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
