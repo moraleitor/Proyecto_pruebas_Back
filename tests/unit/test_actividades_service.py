@@ -2,12 +2,15 @@
 Pruebas unitarias del servicio de actividades (fechas y estado del viaje).
 """
 
-from datetime import date, time
+#timedelta nos permite calcular el día anterior a la fecha inicial sin depender de una fecha escrita manualmente.
+from datetime import date, time, timedelta
 
 from django.test import TestCase
 
+from apps.models import Actividad, Viaje
+
 from apps.service.actividades_service.actividades_service import ActividadesService
-from apps.models import Viaje
+
 from tests.fabricas import crear_usuario, crear_viaje
 
 
@@ -55,3 +58,106 @@ class ActividadesServiceTests(TestCase):
             self.servicio.crear(
                 self.usuario, viaje=viaje, nombre="Tour guiado", fecha=date(2026, 12, 12), hora=time(9, 0)
             )
+
+    def test_crear_actividad_en_fecha_inicial(self):
+        """
+        Comprueba que una actividad pueda realizarse
+        exactamente el primer día del viaje.
+        """
+
+        viaje = crear_viaje(self.usuario)
+
+        actividad = self.servicio.crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Actividad de bienvenida",
+            fecha=viaje.fecha_inicio,
+            hora=time(9, 0)
+        )
+
+        # Se consultan los datos realmente almacenados.
+        actividad.refresh_from_db()
+
+        self.assertEqual(
+            actividad.fecha,
+            viaje.fecha_inicio
+        )
+
+        self.assertEqual(
+            actividad.viaje_id,
+            viaje.pk
+        )
+
+        self.assertEqual(
+            actividad.hora,
+            time(9, 0)
+        )
+
+        self.assertTrue(actividad.activo)
+
+    def test_crear_actividad_en_fecha_final(self):
+        """
+        Comprueba que una actividad pueda realizarse
+        exactamente el último día del viaje.
+        """
+
+        viaje = crear_viaje(self.usuario)
+
+        actividad = self.servicio.crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Actividad de despedida",
+            fecha=viaje.fecha_fin,
+            hora=time(15, 0)
+        )
+
+        # Se verifica que la actividad se haya guardado.
+        actividad.refresh_from_db()
+
+        self.assertEqual(
+            actividad.fecha,
+            viaje.fecha_fin
+        )
+
+        self.assertEqual(
+            actividad.viaje_id,
+            viaje.pk
+        )
+
+        self.assertEqual(
+            actividad.hora,
+            time(15, 0)
+        )
+
+        self.assertTrue(actividad.activo)
+
+    def test_crear_rechaza_fecha_anterior_al_viaje(self):
+        """
+        Comprueba que no se pueda registrar una
+        actividad antes del inicio del viaje.
+        """
+
+        viaje = crear_viaje(self.usuario)
+
+        cantidad_inicial = Actividad.objects.count()
+
+        # Se calcula el día anterior al inicio.
+        fecha_invalida = viaje.fecha_inicio - timedelta(days=1)
+
+        with self.assertRaisesMessage(
+            ValueError,
+            "La fecha de la actividad debe estar dentro de las fechas del viaje."
+        ):
+            self.servicio.crear(
+                self.usuario,
+                viaje=viaje,
+                nombre="Actividad anticipada",
+                fecha=fecha_invalida,
+                hora=time(9, 0)
+            )
+
+        # No debe almacenarse ninguna actividad inválida.
+        self.assertEqual(
+            Actividad.objects.count(),
+            cantidad_inicial
+        )
