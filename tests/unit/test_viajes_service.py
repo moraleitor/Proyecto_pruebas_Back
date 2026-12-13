@@ -449,3 +449,5 @@ class ViajesServiceTests(TestCase):
                     viaje.estado,
                     Viaje.FINALIZADO
                 )
+
+

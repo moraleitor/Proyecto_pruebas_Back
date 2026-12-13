@@ -337,5 +337,217 @@ class ActividadesServiceTests(TestCase):
         self.assertTrue(actividad.activo)
 
 
+    def test_crear_rechaza_actividad_en_viaje_ajeno(self):
+        """
+        Comprueba que un usuario no pueda registrar
+        actividades en un viaje de otra persona.
+        """
+
+        otro_usuario = crear_usuario(
+            usuario="beto_02"
+        )
+
+        viaje_ajeno = crear_viaje(otro_usuario)
+
+        cantidad_inicial = Actividad.objects.count()
+
+        # El usuario intenta utilizar un viaje
+        # que pertenece a otra persona.
+        with self.assertRaisesMessage(
+            ValueError,
+            "El viaje no existe o no te pertenece."
+        ):
+            self.servicio.crear(
+                self.usuario,
+                viaje=viaje_ajeno,
+                nombre="Actividad no autorizada",
+                fecha=viaje_ajeno.fecha_inicio,
+                hora=time(9, 0)
+            )
+
+        # No debe guardarse ninguna actividad.
+        self.assertEqual(
+            Actividad.objects.count(),
+            cantidad_inicial
+        )
+
+
+    def test_actualizar_rechaza_cambio_de_viaje(self):
+        """
+        Comprueba que una actividad conserve su viaje
+        original, aunque el usuario tenga otros viajes.
+        """
+
+        viaje_original = crear_viaje(self.usuario)
+        segundo_viaje = crear_viaje(self.usuario)
+
+        # Se verifica que sean registros diferentes.
+        self.assertNotEqual(
+            viaje_original.pk,
+            segundo_viaje.pk
+        )
+
+        actividad = self.servicio.crear(
+            self.usuario,
+            viaje=viaje_original,
+            nombre="Tour guiado",
+            fecha=viaje_original.fecha_inicio,
+            hora=time(9, 0)
+        )
+
+        # El servicio debe impedir el traslado.
+        with self.assertRaisesMessage(
+            ValueError,
+            "No se puede mover una actividad a otro viaje."
+        ):
+            self.servicio.actualizar(
+                self.usuario,
+                actividad.pk,
+                viaje=segundo_viaje
+            )
+
+        # Se verifica la relación realmente guardada.
+        actividad.refresh_from_db()
+
+        self.assertEqual(
+            actividad.viaje_id,
+            viaje_original.pk
+        )
+
+        self.assertTrue(actividad.activo)
+
+
+    def test_desactivar_actividad_conserva_registro(self):
+        """
+        Comprueba que el borrado lógico de una actividad
+        la oculte sin eliminarla de la base de datos.
+        """
+
+        viaje = crear_viaje(self.usuario)
+
+        actividad = self.servicio.crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Tour guiado",
+            fecha=viaje.fecha_inicio,
+            hora=time(9, 0)
+        )
+
+        id_actividad = actividad.pk
+
+        cantidad_inicial = Actividad.objects.count()
+
+        # Antes del borrado la actividad es visible.
+        self.assertIsNotNone(
+            self.servicio.obtener(
+                self.usuario,
+                id_actividad
+            )
+        )
+
+        # Se realiza el borrado lógico.
+        resultado = self.servicio.desactivar(
+            self.usuario,
+            id_actividad
+        )
+
+        self.assertTrue(resultado)
+
+        # El registro sigue existiendo.
+        actividad.refresh_from_db()
+
+        self.assertFalse(actividad.activo)
+
+        self.assertEqual(
+            Actividad.objects.count(),
+            cantidad_inicial
+        )
+
+        # Ya no puede consultarse desde el servicio.
+        self.assertIsNone(
+            self.servicio.obtener(
+                self.usuario,
+                id_actividad
+            )
+        )
+
+        # Tampoco debe aparecer en el listado.
+        self.assertFalse(
+            self.servicio.listar(
+                self.usuario
+            ).filter(pk=id_actividad).exists()
+        )
+
+        # El viaje asociado permanece activo.
+        viaje.refresh_from_db()
+
+        self.assertTrue(viaje.activo)
+
+
+    def test_actualizar_rechaza_actividad_desactivada(self):
+        """
+        Comprueba que una actividad eliminada
+        lógicamente no pueda modificarse.
+        """
+
+        viaje = crear_viaje(self.usuario)
+
+        actividad = self.servicio.crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Tour original",
+            fecha=viaje.fecha_inicio,
+            hora=time(9, 0)
+        )
+
+        nombre_original = actividad.nombre
+        fecha_original = actividad.fecha
+        hora_original = actividad.hora
+
+        # Se desactiva la actividad.
+        resultado = self.servicio.desactivar(
+            self.usuario,
+            actividad.pk
+        )
+
+        self.assertTrue(resultado)
+
+        actividad.refresh_from_db()
+
+        self.assertFalse(actividad.activo)
+
+        # Se intenta modificar un registro inactivo.
+        actualizado = self.servicio.actualizar(
+            self.usuario,
+            actividad.pk,
+            nombre="Tour modificado",
+            hora=time(16, 0)
+        )
+
+        self.assertIsNone(actualizado)
+
+        # Los datos originales deben conservarse.
+        actividad.refresh_from_db()
+
+        self.assertEqual(
+            actividad.nombre,
+            nombre_original
+        )
+
+        self.assertEqual(
+            actividad.fecha,
+            fecha_original
+        )
+
+        self.assertEqual(
+            actividad.hora,
+            hora_original
+        )
+
+        self.assertFalse(actividad.activo)
+
+
+
+
 
 
