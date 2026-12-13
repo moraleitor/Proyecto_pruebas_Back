@@ -566,4 +566,316 @@ class ViajesServiceTests(TestCase):
         self.assertTrue(viaje.activo)
         self.assertTrue(actividad.activo)
 
+    def test_actualizar_rechaza_fecha_inicio_con_actividades_fuera(self):
+        """
+        Comprueba que no se pueda adelantar la fecha
+        inicial dejando actividades activas fuera
+        del nuevo periodo del viaje.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            fecha_inicio=date(2026, 12, 10),
+            fecha_fin=date(2026, 12, 20)
+        )
+
+        actividad = ActividadesService().crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Tour de bienvenida",
+            fecha=date(2026, 12, 12),
+            hora=time(9, 0)
+        )
+
+        fecha_inicio_original = viaje.fecha_inicio
+        fecha_fin_original = viaje.fecha_fin
+
+        # La actividad quedaria antes del nuevo inicio.
+        with self.assertRaisesMessage(
+            ValueError,
+            "No se pueden modificar las fechas del viaje "
+            "porque existen actividades activas fuera del nuevo periodo."
+        ):
+            self.servicio.actualizar(
+                self.usuario,
+                viaje.pk,
+                fecha_inicio=date(2026, 12, 15)
+            )
+
+        # Se verifica que no se modificaron los registros.
+        viaje.refresh_from_db()
+        actividad.refresh_from_db()
+
+        self.assertEqual(
+            viaje.fecha_inicio,
+            fecha_inicio_original
+        )
+
+        self.assertEqual(
+            viaje.fecha_fin,
+            fecha_fin_original
+        )
+
+        self.assertEqual(
+            actividad.fecha,
+            date(2026, 12, 12)
+        )
+
+        self.assertEqual(actividad.viaje_id, viaje.pk)
+        self.assertTrue(actividad.activo)
+        self.assertTrue(viaje.activo)
+
+    def test_actualizar_permite_ampliar_viaje_con_actividades(self):
+        """
+        Comprueba que un viaje con actividades pueda
+        ampliar su periodo sin perder informacion.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            fecha_inicio=date(2026, 12, 10),
+            fecha_fin=date(2026, 12, 20)
+        )
+
+        actividad = ActividadesService().crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Recorrido cultural",
+            fecha=date(2026, 12, 15),
+            hora=time(10, 0)
+        )
+
+        actualizado = self.servicio.actualizar(
+            self.usuario,
+            viaje.pk,
+            fecha_inicio=date(2026, 12, 8),
+            fecha_fin=date(2026, 12, 25)
+        )
+
+        self.assertIsNotNone(actualizado)
+
+        viaje.refresh_from_db()
+        actividad.refresh_from_db()
+
+        # Se comprueba que se guardaron las nuevas fechas.
+        self.assertEqual(
+            viaje.fecha_inicio,
+            date(2026, 12, 8)
+        )
+
+        self.assertEqual(
+            viaje.fecha_fin,
+            date(2026, 12, 25)
+        )
+
+        # La actividad mantiene sus datos originales.
+        self.assertEqual(
+            actividad.fecha,
+            date(2026, 12, 15)
+        )
+
+        self.assertEqual(actividad.viaje_id, viaje.pk)
+        self.assertTrue(actividad.activo)
+        self.assertTrue(viaje.activo)
+
+    def test_actualizar_permite_reducir_fechas_con_actividades_dentro(self):
+        """
+        Comprueba que se puedan reducir las fechas
+        cuando todas las actividades activas permanecen
+        dentro del nuevo periodo, incluidos sus limites.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            fecha_inicio=date(2026, 12, 10),
+            fecha_fin=date(2026, 12, 20)
+        )
+
+        servicio_actividades = ActividadesService()
+
+        primera = servicio_actividades.crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Tour de bienvenida",
+            fecha=date(2026, 12, 12),
+            hora=time(9, 0)
+        )
+
+        ultima = servicio_actividades.crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Tour de despedida",
+            fecha=date(2026, 12, 18),
+            hora=time(15, 0)
+        )
+
+        actualizado = self.servicio.actualizar(
+            self.usuario,
+            viaje.pk,
+            fecha_inicio=date(2026, 12, 12),
+            fecha_fin=date(2026, 12, 18)
+        )
+
+        self.assertIsNotNone(actualizado)
+
+        viaje.refresh_from_db()
+        primera.refresh_from_db()
+        ultima.refresh_from_db()
+
+        # Las actividades coinciden con los nuevos limites.
+        self.assertEqual(
+            viaje.fecha_inicio,
+            date(2026, 12, 12)
+        )
+
+        self.assertEqual(
+            viaje.fecha_fin,
+            date(2026, 12, 18)
+        )
+
+        self.assertEqual(
+            primera.fecha,
+            viaje.fecha_inicio
+        )
+
+        self.assertEqual(
+            ultima.fecha,
+            viaje.fecha_fin
+        )
+
+        self.assertEqual(primera.viaje_id, viaje.pk)
+        self.assertEqual(ultima.viaje_id, viaje.pk)
+
+        self.assertTrue(primera.activo)
+        self.assertTrue(ultima.activo)
+
+        # Las dos actividades deben permanecer almacenadas.
+        self.assertEqual(
+            viaje.actividades.filter(activo=True).count(),
+            2
+        )
+
+    def test_actualizar_permite_cambiar_fechas_sin_actividades(self):
+        """
+        Comprueba que un viaje sin actividades pueda
+        modificar su periodo normalmente.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            fecha_inicio=date(2026, 12, 10),
+            fecha_fin=date(2026, 12, 20)
+        )
+
+        # Se comprueba la precondicion de la prueba.
+        self.assertEqual(
+            viaje.actividades.count(),
+            0
+        )
+
+        actualizado = self.servicio.actualizar(
+            self.usuario,
+            viaje.pk,
+            fecha_inicio=date(2026, 12, 16),
+            fecha_fin=date(2026, 12, 19)
+        )
+
+        self.assertIsNotNone(actualizado)
+
+        viaje.refresh_from_db()
+
+        self.assertEqual(
+            viaje.fecha_inicio,
+            date(2026, 12, 16)
+        )
+
+        self.assertEqual(
+            viaje.fecha_fin,
+            date(2026, 12, 19)
+        )
+
+        self.assertEqual(
+            viaje.actividades.count(),
+            0
+        )
+
+        self.assertTrue(viaje.activo)
+        self.assertEqual(viaje.estado, Viaje.PLANEADO)
+        self.assertEqual(viaje.usuario_id, self.usuario.pk)
+
+    def test_actualizar_ignora_actividades_desactivadas(self):
+        """
+        Comprueba que una actividad desactivada no
+        impida modificar las fechas de su viaje.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            fecha_inicio=date(2026, 12, 10),
+            fecha_fin=date(2026, 12, 20)
+        )
+
+        servicio_actividades = ActividadesService()
+
+        actividad = servicio_actividades.crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Tour eliminado",
+            fecha=date(2026, 12, 18),
+            hora=time(9, 0)
+        )
+
+        # Se realiza el borrado logico de la actividad.
+        resultado = servicio_actividades.desactivar(
+            self.usuario,
+            actividad.pk
+        )
+
+        self.assertTrue(resultado)
+
+        actividad.refresh_from_db()
+
+        self.assertFalse(actividad.activo)
+
+        # La actividad desactivada queda fuera del
+        # nuevo periodo, pero no debe bloquear el cambio.
+        actualizado = self.servicio.actualizar(
+            self.usuario,
+            viaje.pk,
+            fecha_fin=date(2026, 12, 15)
+        )
+
+        self.assertIsNotNone(actualizado)
+
+        viaje.refresh_from_db()
+        actividad.refresh_from_db()
+
+        self.assertEqual(
+            viaje.fecha_fin,
+            date(2026, 12, 15)
+        )
+
+        # El registro historico debe conservarse.
+        self.assertEqual(
+            actividad.fecha,
+            date(2026, 12, 18)
+        )
+
+        self.assertEqual(
+            actividad.viaje_id,
+            viaje.pk
+        )
+
+        self.assertFalse(actividad.activo)
+        self.assertTrue(viaje.activo)
+
+        self.assertEqual(
+            viaje.actividades.count(),
+            1
+        )
+
+        self.assertEqual(
+            viaje.actividades.filter(activo=True).count(),
+            0
+        )
 
