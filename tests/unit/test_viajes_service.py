@@ -280,3 +280,172 @@ class ViajesServiceTests(TestCase):
         )
 
         self.assertTrue(viaje.activo)
+
+    def test_crear_rechaza_estado_inicial_distinto_planeado(self):
+        """
+        Comprueba que un viaje nuevo no pueda comenzar
+        en curso, finalizado o cancelado.
+        """
+
+        cantidad_inicial = Viaje.objects.count()
+
+        estados_invalidos = [
+            Viaje.EN_CURSO,
+            Viaje.FINALIZADO,
+            Viaje.CANCELADO,
+        ]
+
+        for estado in estados_invalidos:
+
+            with self.subTest(estado=estado):
+
+                with self.assertRaisesMessage(
+                    ValueError,
+                    "Un viaje nuevo siempre inicia en estado planeado."
+                ):
+                    self.servicio.crear(
+                        self.usuario,
+                        nombre="Viaje con estado incorrecto",
+                        fecha_inicio=date(2026, 12, 10),
+                        fecha_fin=date(2026, 12, 20),
+                        estado=estado
+                    )
+
+                # No se deben almacenar viajes inválidos.
+                self.assertEqual(
+                    Viaje.objects.count(),
+                    cantidad_inicial
+                )
+
+    def test_cancelar_viaje_planeado(self):
+        """
+        Comprueba que un viaje planeado pueda
+        cancelarse sin eliminar su registro.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            estado=Viaje.PLANEADO
+        )
+
+        actualizado = self.servicio.actualizar(
+            self.usuario,
+            viaje.pk,
+            estado=Viaje.CANCELADO
+        )
+
+        self.assertIsNotNone(actualizado)
+
+        viaje.refresh_from_db()
+
+        self.assertEqual(
+            viaje.estado,
+            Viaje.CANCELADO
+        )
+
+        # Cancelar no equivale a eliminar el viaje.
+        self.assertTrue(viaje.activo)
+
+        self.assertEqual(
+            viaje.usuario_id,
+            self.usuario.pk
+        )
+
+    def test_cancelar_viaje_en_curso(self):
+        """
+        Comprueba que un viaje en curso
+        pueda pasar al estado cancelado.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            estado=Viaje.EN_CURSO
+        )
+
+        actualizado = self.servicio.actualizar(
+            self.usuario,
+            viaje.pk,
+            estado=Viaje.CANCELADO
+        )
+
+        self.assertIsNotNone(actualizado)
+
+        viaje.refresh_from_db()
+
+        self.assertEqual(
+            viaje.estado,
+            Viaje.CANCELADO
+        )
+
+        self.assertTrue(viaje.activo)
+
+    def test_no_reactivar_viaje_cancelado(self):
+        """
+        Comprueba que un viaje cancelado no pueda
+        regresar a otro estado.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            estado=Viaje.CANCELADO
+        )
+
+        estados_invalidos = [
+            Viaje.PLANEADO,
+            Viaje.EN_CURSO,
+            Viaje.FINALIZADO,
+        ]
+
+        for estado in estados_invalidos:
+
+            with self.subTest(estado=estado):
+
+                with self.assertRaises(ValueError):
+                    self.servicio.actualizar(
+                        self.usuario,
+                        viaje.pk,
+                        estado=estado
+                    )
+
+                # El estado original debe permanecer.
+                viaje.refresh_from_db()
+
+                self.assertEqual(
+                    viaje.estado,
+                    Viaje.CANCELADO
+                )
+
+    def test_no_cambiar_estado_de_viaje_finalizado(self):
+        """
+        Comprueba que un viaje finalizado
+        no pueda regresar a otro estado.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            estado=Viaje.FINALIZADO
+        )
+
+        estados_invalidos = [
+            Viaje.PLANEADO,
+            Viaje.EN_CURSO,
+            Viaje.CANCELADO,
+        ]
+
+        for estado in estados_invalidos:
+
+            with self.subTest(estado=estado):
+
+                with self.assertRaises(ValueError):
+                    self.servicio.actualizar(
+                        self.usuario,
+                        viaje.pk,
+                        estado=estado
+                    )
+
+                viaje.refresh_from_db()
+
+                self.assertEqual(
+                    viaje.estado,
+                    Viaje.FINALIZADO
+                )
