@@ -1,0 +1,60 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 15 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: corsheaders, messages, rest_framework, rest_framework_simplejwt, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, travelmate
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying travelmate.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sessions.0001_initial...test_actualizar_permite_presupuesto_valido (tests.unit.test_viajes_service.ViajesServiceTests.test_actualizar_permite_presupuesto_valido) ... ok
+test_actualizar_rechaza_fechas_invalidas (tests.unit.test_viajes_service.ViajesServiceTests.test_actualizar_rechaza_fechas_invalidas) ... ok
+test_actualizar_rechaza_presupuesto_negativo (tests.unit.test_viajes_service.ViajesServiceTests.test_actualizar_rechaza_presupuesto_negativo) ... ok
+test_cancelar_viaje_en_curso (tests.unit.test_viajes_service.ViajesServiceTests.test_cancelar_viaje_en_curso)
+Comprueba que un viaje en curso ... ok
+test_cancelar_viaje_planeado (tests.unit.test_viajes_service.ViajesServiceTests.test_cancelar_viaje_planeado)
+Comprueba que un viaje planeado pueda ... ok
+test_crear_asigna_presupuesto_por_defecto (tests.unit.test_viajes_service.ViajesServiceTests.test_crear_asigna_presupuesto_por_defecto) ... ok
+test_crear_permite_presupuesto_cero (tests.unit.test_viajes_service.ViajesServiceTests.test_crear_permite_presupuesto_cero)
+Comprueba que un usuario pueda planear un viaje ... ok
+test_crear_permite_viaje_de_un_solo_dia (tests.unit.test_viajes_service.ViajesServiceTests.test_crear_permite_viaje_de_un_solo_dia)
+Comprueba que un viaje pueda comenzar ... ok
+test_crear_rechaza_estado_inicial_distinto_planeado (tests.unit.test_viajes_service.ViajesServiceTests.test_crear_rechaza_estado_inicial_distinto_planeado)
+Comprueba que un viaje nuevo no pueda comenzar ... ok
+test_crear_rechaza_fecha_final_anterior (tests.unit.test_viajes_service.ViajesServiceTests.test_crear_rechaza_fecha_final_anterior)
+Este método sirve para comprobar que la fecha final no pueda ser ... ok
+test_crear_rechaza_presupuesto_negativo (tests.unit.test_viajes_service.ViajesServiceTests.test_crear_rechaza_presupuesto_negativo) ... ok
+test_desactivar_viaje_lo_oculta_junto_con_sus_actividades (tests.unit.test_viajes_service.ViajesServiceTests.test_desactivar_viaje_lo_oculta_junto_con_sus_actividades)
+Este método sirve para comprobar el borrado lógico: el viaje no se ... ok
+test_estado_solo_avanza_por_transiciones_permitidas (tests.unit.test_viajes_service.ViajesServiceTests.test_estado_solo_avanza_por_transiciones_permitidas)
+Este método sirve para comprobar el flujo de estados: planeado, en curso ... ok
+test_no_cambiar_estado_de_viaje_finalizado (tests.unit.test_viajes_service.ViajesServiceTests.test_no_cambiar_estado_de_viaje_finalizado)
+Comprueba que un viaje finalizado ... ok
+test_no_reactivar_viaje_cancelado (tests.unit.test_viajes_service.ViajesServiceTests.test_no_reactivar_viaje_cancelado)
+Comprueba que un viaje cancelado no pueda ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 10.517s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
