@@ -163,3 +163,120 @@ class ViajesServiceTests(TestCase):
         self.assertEqual(viaje.fecha_fin, fecha)
         self.assertEqual(viaje.estado, Viaje.PLANEADO)
         self.assertTrue(viaje.activo)
+
+    def test_actualizar_rechaza_fechas_invalidas(self):
+
+        # Comprueba que no se pueda actualizar un viaje
+        # dejando la fecha final antes de la inicial.
+
+        viaje = crear_viaje(self.usuario)
+
+        fecha_original = viaje.fecha_fin
+
+        with self.assertRaisesMessage(
+            ValueError,
+            "La fecha final no puede ser anterior a la fecha inicial."
+        ):
+            self.servicio.actualizar(
+                self.usuario,
+                viaje.pk,
+                fecha_fin=date(2026, 12, 9)
+            )
+
+        # La fecha original debe permanecer intacta.
+        viaje.refresh_from_db()
+
+        self.assertEqual(
+            viaje.fecha_fin,
+            fecha_original
+        )
+
+    def test_actualizar_rechaza_presupuesto_negativo(self):
+
+        # Comprueba que el presupuesto de un viaje
+        # existente no pueda convertirse en negativo.
+
+        viaje = crear_viaje(self.usuario)
+
+        presupuesto_original = viaje.presupuesto
+
+        with self.assertRaisesMessage(
+            ValueError,
+            "El presupuesto no puede ser negativo."
+        ):
+            self.servicio.actualizar(
+                self.usuario,
+                viaje.pk,
+                presupuesto=Decimal("-50000.00")
+            )
+
+        # Se comprueba que el presupuesto no cambió.
+        viaje.refresh_from_db()
+
+        self.assertEqual(
+            viaje.presupuesto,
+            presupuesto_original
+        )
+
+    def test_actualizar_permite_presupuesto_valido(self):
+
+        # Comprueba que el propietario pueda modificar
+        # correctamente el presupuesto de su viaje.
+
+        viaje = crear_viaje(self.usuario)
+
+        nuevo_presupuesto = Decimal("1500000.00")
+
+        actualizado = self.servicio.actualizar(
+            self.usuario,
+            viaje.pk,
+            presupuesto=nuevo_presupuesto
+        )
+
+        self.assertIsNotNone(actualizado)
+
+        viaje.refresh_from_db()
+
+        self.assertEqual(
+            viaje.presupuesto,
+            nuevo_presupuesto
+        )
+
+        # Los demás datos deben mantenerse.
+        self.assertEqual(
+            viaje.usuario_id,
+            self.usuario.pk
+        )
+
+        self.assertEqual(
+            viaje.estado,
+            Viaje.PLANEADO
+        )
+
+        self.assertTrue(viaje.activo)
+
+    def test_crear_asigna_presupuesto_por_defecto(self):
+
+        # Comprueba que el sistema asigne un presupuesto
+        # de cero cuando el usuario no lo proporciona.
+
+        viaje = self.servicio.crear(
+            self.usuario,
+            nombre="Viaje por planear",
+            fecha_inicio=date(2026, 12, 10),
+            fecha_fin=date(2026, 12, 20)
+        )
+
+        viaje.refresh_from_db()
+
+        self.assertEqual(
+            viaje.presupuesto,
+            Decimal("0.00")
+        )
+
+        self.assertEqual(
+            viaje.estado,
+            Viaje.PLANEADO
+        )
+
+        self.assertTrue(viaje.activo)
