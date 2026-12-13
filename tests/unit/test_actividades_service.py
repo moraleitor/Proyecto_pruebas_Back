@@ -161,3 +161,181 @@ class ActividadesServiceTests(TestCase):
             Actividad.objects.count(),
             cantidad_inicial
         )
+
+
+    def test_rechaza_actividad_en_viaje_finalizado(self):
+        """
+        Comprueba que no se puedan crear actividades
+        en un viaje que ya ha finalizado.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            estado=Viaje.FINALIZADO
+        )
+
+        cantidad_inicial = Actividad.objects.count()
+
+        # Aunque la fecha sea válida, el estado
+        # finalizado debe impedir la creación.
+        with self.assertRaisesMessage(
+            ValueError,
+            "No se pueden crear actividades en un viaje finalizado o cancelado."
+        ):
+            self.servicio.crear(
+                self.usuario,
+                viaje=viaje,
+                nombre="Actividad en viaje finalizado",
+                fecha=viaje.fecha_inicio,
+                hora=time(9, 0)
+            )
+
+        # Se comprueba que no se guardó la actividad.
+        self.assertEqual(
+            Actividad.objects.count(),
+            cantidad_inicial
+        )
+
+
+    def test_rechaza_actividad_en_viaje_desactivado(self):
+        """
+        Comprueba que no se puedan registrar actividades
+        dentro de un viaje eliminado lógicamente.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            activo=False
+        )
+
+        cantidad_inicial = Actividad.objects.count()
+
+        # El viaje existe en la base de datos,
+        # pero ya no está disponible para el usuario.
+        with self.assertRaisesMessage(
+            ValueError,
+            "El viaje no existe o no te pertenece."
+        ):
+            self.servicio.crear(
+                self.usuario,
+                viaje=viaje,
+                nombre="Actividad en viaje inactivo",
+                fecha=viaje.fecha_inicio,
+                hora=time(10, 0)
+            )
+
+        # No debe almacenarse ninguna actividad.
+        self.assertEqual(
+            Actividad.objects.count(),
+            cantidad_inicial
+        )
+
+
+    def test_actualizar_rechaza_fecha_fuera_del_viaje(self):
+        """
+        Comprueba que una actividad existente no pueda
+        actualizarse con una fecha fuera del viaje.
+        """
+
+        viaje = crear_viaje(self.usuario)
+
+        actividad = self.servicio.crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Tour guiado",
+            fecha=viaje.fecha_inicio,
+            hora=time(9, 0)
+        )
+
+        fecha_original = actividad.fecha
+
+        # Fechas inmediatamente fuera del periodo.
+        fechas_invalidas = [
+            viaje.fecha_inicio - timedelta(days=1),
+            viaje.fecha_fin + timedelta(days=1)
+        ]
+
+        for fecha in fechas_invalidas:
+
+            with self.subTest(fecha=fecha):
+
+                with self.assertRaisesMessage(
+                    ValueError,
+                    "La fecha de la actividad debe estar dentro de las fechas del viaje."
+                ):
+                    self.servicio.actualizar(
+                        self.usuario,
+                        actividad.pk,
+                        fecha=fecha
+                    )
+
+                # La fecha original debe permanecer intacta.
+                actividad.refresh_from_db()
+
+                self.assertEqual(
+                    actividad.fecha,
+                    fecha_original
+                )
+
+
+    def test_actualizar_actividad_con_datos_validos(self):
+        """
+        Comprueba que el propietario pueda actualizar
+        correctamente los datos de una actividad.
+        """
+
+        viaje = crear_viaje(self.usuario)
+
+        actividad = self.servicio.crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Tour inicial",
+            fecha=viaje.fecha_inicio,
+            hora=time(9, 0)
+        )
+
+        actualizado = self.servicio.actualizar(
+            self.usuario,
+            actividad.pk,
+            nombre="Tour actualizado",
+            fecha=viaje.fecha_fin,
+            hora=time(15, 30),
+            descripcion="Nuevo recorrido cultural"
+        )
+
+        self.assertIsNotNone(actualizado)
+
+        # Se consulta la información persistida.
+        actividad.refresh_from_db()
+
+        self.assertEqual(
+            actividad.nombre,
+            "Tour actualizado"
+        )
+
+        self.assertEqual(
+            actividad.fecha,
+            viaje.fecha_fin
+        )
+
+        self.assertEqual(
+            actividad.hora,
+            time(15, 30)
+        )
+
+        self.assertEqual(
+            actividad.descripcion,
+            "Nuevo recorrido cultural"
+        )
+
+        # La actualización no cambia el viaje asociado.
+        self.assertEqual(
+            actividad.viaje_id,
+            viaje.pk
+        )
+
+        self.assertTrue(actividad.activo)
+
+
+
+
