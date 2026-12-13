@@ -1,8 +1,9 @@
 """
 Pruebas unitarias del servicio de viajes (fechas, estados y borrado lógico).
 """
-
 from datetime import date, time  # fechas y horas de ejemplo
+
+from decimal import Decimal
 
 from django.test import TestCase
 
@@ -77,3 +78,88 @@ class ViajesServiceTests(TestCase):
         self.assertEqual(ActividadesService().listar(self.usuario).count(), 0)
         # Pero el registro sigue existiendo en la base, marcado como inactivo
         self.assertFalse(Viaje.objects.get(pk=viaje.pk).activo)
+
+    def test_crear_rechaza_presupuesto_negativo(self):
+        
+        #Comprueba que no se pueda crear un viaje
+        #con un presupuesto negativo.
+
+        # Se registra la cantidad inicial de viajes.
+        cantidad_inicial = Viaje.objects.count()
+
+        # El servicio debe rechazar el presupuesto negativo.
+        with self.assertRaisesMessage(
+            ValueError,
+            "El presupuesto no puede ser negativo."
+        ):
+            self.servicio.crear(
+                self.usuario,
+                nombre="Viaje a Medellin",
+                fecha_inicio=date(2026, 12, 10),
+                fecha_fin=date(2026, 12, 20),
+                presupuesto=Decimal("-1000.00")
+            )
+
+        # No debe quedar ningún viaje nuevo en la base.
+        self.assertEqual(
+            Viaje.objects.count(),
+            cantidad_inicial
+        )
+
+    def test_crear_permite_presupuesto_cero(self):
+        """
+        Comprueba que un usuario pueda planear un viaje
+        sin asignar dinero inicialmente.
+        """
+
+        viaje = self.servicio.crear(
+            self.usuario,
+            nombre="Viaje sin presupuesto",
+            fecha_inicio=date(2026, 12, 10),
+            fecha_fin=date(2026, 12, 20),
+            presupuesto=Decimal("0.00")
+        )
+
+        # Se consultan los datos realmente guardados.
+        viaje.refresh_from_db()
+
+        self.assertEqual(
+            viaje.presupuesto,
+            Decimal("0.00")
+        )
+
+        self.assertEqual(
+            viaje.estado,
+            Viaje.PLANEADO
+        )
+
+        self.assertEqual(
+            viaje.usuario_id,
+            self.usuario.pk
+        )
+
+        self.assertTrue(viaje.activo)
+
+    def test_crear_permite_viaje_de_un_solo_dia(self):
+        """
+        Comprueba que un viaje pueda comenzar
+        y terminar el mismo día.
+        """
+
+        fecha = date(2026, 12, 12)
+
+        viaje = self.servicio.crear(
+            self.usuario,
+            nombre="Viaje de un dia",
+            fecha_inicio=fecha,
+            fecha_fin=fecha,
+            presupuesto=Decimal("50000.00")
+        )
+
+        # Se verifica la información persistida.
+        viaje.refresh_from_db()
+
+        self.assertEqual(viaje.fecha_inicio, fecha)
+        self.assertEqual(viaje.fecha_fin, fecha)
+        self.assertEqual(viaje.estado, Viaje.PLANEADO)
+        self.assertTrue(viaje.activo)
