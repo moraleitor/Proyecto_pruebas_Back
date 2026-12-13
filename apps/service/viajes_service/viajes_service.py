@@ -4,6 +4,8 @@ Servicio de viajes: reglas de negocio de fechas, presupuesto y estados.
 
 from decimal import Decimal
 
+from django.db.models import Q
+
 from common.servicio_base import ServicioBase
 from apps.models import Viaje
 from apps.repository.viajes_repository.viajes_repository import ViajesRepository
@@ -15,6 +17,7 @@ class ViajesService(ServicioBase):
     1. Crear viajes validando que las fechas y el presupuesto sean coherentes.
     2. Controlar el avance del estado: planeado, en curso y finalizado (o cancelado).
     3. Heredar del servicio base las consultas y el borrado lógico.
+    4. Mantener la coherencia entre las fechas del viaje y sus actividades.
     """
 
     # Repositorio que usa este servicio
@@ -39,6 +42,32 @@ class ViajesService(ServicioBase):
         # El presupuesto no puede ser negativo
         if presupuesto < Decimal("0"):
             raise ValueError("El presupuesto no puede ser negativo.")
+
+    def validar_fechas_actividades(self, viaje, fecha_inicio, fecha_fin):
+        """
+        Comprueba que las actividades activas del viaje
+        permanezcan dentro del nuevo periodo.
+
+        Evita que una modificación de fechas genere
+        inconsistencias en el itinerario.
+        """
+
+        # Se consultan las actividades activas que quedarían
+        # antes del inicio o después del final del viaje.
+        actividades_fuera = viaje.actividades.filter(
+            activo=True
+        ).filter(
+            Q(fecha__lt=fecha_inicio) |
+            Q(fecha__gt=fecha_fin)
+        )
+
+        # Si existe al menos una actividad fuera del periodo,
+        # se rechaza la actualización del viaje.
+        if actividades_fuera.exists():
+            raise ValueError(
+                "No se pueden modificar las fechas del viaje "
+                "porque existen actividades activas fuera del nuevo periodo."
+            )
 
     def crear(self, usuario, **datos):
         """
@@ -70,6 +99,19 @@ class ViajesService(ServicioBase):
         presupuesto = datos.get("presupuesto", existente.presupuesto)
         # Se revisan las reglas de fechas y presupuesto con los valores finales
         self.validar_datos(fecha_inicio, fecha_fin, presupuesto)
+
+        # Solo se revisa el itinerario cuando cambia
+        # alguna de las fechas del viaje.
+        if (
+            fecha_inicio != existente.fecha_inicio
+            or fecha_fin != existente.fecha_fin
+        ):
+            self.validar_fechas_actividades(
+                existente,
+                fecha_inicio,
+                fecha_fin
+            )
+
         # Si se pidió un estado distinto del actual, debe ser una transición permitida
         nuevo_estado = datos.get("estado")
         if nuevo_estado and nuevo_estado != existente.estado:
