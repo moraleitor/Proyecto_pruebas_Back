@@ -32,8 +32,12 @@ class ViajesServiceTests(TestCase):
         Este método sirve para comprobar que la fecha final no pueda ser
         anterior a la fecha inicial.
         """
-        # Se intenta crear un viaje que termina antes de empezar
-        with self.assertRaises(ValueError):
+
+        # Se intenta crear un viaje que termina antes de empezar.
+        with self.assertRaisesMessage(
+            ValueError,
+            "La fecha final no puede ser anterior a la fecha inicial."
+        ):
             self.servicio.crear(
                 self.usuario,
                 nombre="Viaje inválido",
@@ -43,20 +47,55 @@ class ViajesServiceTests(TestCase):
 
     def test_estado_solo_avanza_por_transiciones_permitidas(self):
         """
-        Este método sirve para comprobar el flujo de estados: planeado, en curso
+        Comprueba el flujo de estados: planeado, en curso
         y finalizado; y que un viaje finalizado no pueda volver atrás.
         """
-        # Se crea un viaje que empieza en estado planeado
+
+        # Se crea un viaje que empieza en estado planeado.
         viaje = crear_viaje(self.usuario)
-        # De planeado se puede pasar a en curso
-        en_curso = self.servicio.actualizar(self.usuario, viaje.pk, estado=Viaje.EN_CURSO)
-        self.assertEqual(en_curso.estado, Viaje.EN_CURSO)
-        # De en curso se puede pasar a finalizado
-        final = self.servicio.actualizar(self.usuario, viaje.pk, estado=Viaje.FINALIZADO)
-        self.assertEqual(final.estado, Viaje.FINALIZADO)
-        # De finalizado no se puede volver a planeado
-        with self.assertRaises(ValueError):
-            self.servicio.actualizar(self.usuario, viaje.pk, estado=Viaje.PLANEADO)
+
+        # De planeado se puede pasar a en curso.
+        en_curso = self.servicio.actualizar(
+            self.usuario,
+            viaje.pk,
+            estado=Viaje.EN_CURSO
+        )
+
+        self.assertEqual(
+            en_curso.estado,
+            Viaje.EN_CURSO
+        )
+
+        # De en curso se puede pasar a finalizado.
+        final = self.servicio.actualizar(
+            self.usuario,
+            viaje.pk,
+            estado=Viaje.FINALIZADO
+        )
+
+        self.assertEqual(
+            final.estado,
+            Viaje.FINALIZADO
+        )
+
+        # De finalizado no se puede regresar a planeado.
+        with self.assertRaisesMessage(
+            ValueError,
+            "No se puede pasar el viaje de 'finalizado' a 'planeado'."
+        ):
+            self.servicio.actualizar(
+                self.usuario,
+                viaje.pk,
+                estado=Viaje.PLANEADO
+            )
+
+        # Se comprueba que el estado finalizado se conserva.
+        viaje.refresh_from_db()
+
+        self.assertEqual(
+            viaje.estado,
+            Viaje.FINALIZADO
+        )
 
     def test_desactivar_viaje_lo_oculta_junto_con_sus_actividades(self):
         """
@@ -400,7 +439,13 @@ class ViajesServiceTests(TestCase):
 
             with self.subTest(estado=estado):
 
-                with self.assertRaises(ValueError):
+                # Se comprueba el mensaje correspondiente
+                # a cada transición inválida.
+                with self.assertRaisesMessage(
+                    ValueError,
+                    f"No se puede pasar el viaje de "
+                    f"'{Viaje.CANCELADO}' a '{estado}'."
+                ):
                     self.servicio.actualizar(
                         self.usuario,
                         viaje.pk,
@@ -414,6 +459,8 @@ class ViajesServiceTests(TestCase):
                     viaje.estado,
                     Viaje.CANCELADO
                 )
+
+                self.assertTrue(viaje.activo)
 
     def test_no_cambiar_estado_de_viaje_finalizado(self):
         """
@@ -436,18 +483,87 @@ class ViajesServiceTests(TestCase):
 
             with self.subTest(estado=estado):
 
-                with self.assertRaises(ValueError):
+                # Se verifica el mensaje correspondiente
+                # a la transición que se intenta realizar.
+                with self.assertRaisesMessage(
+                    ValueError,
+                    f"No se puede pasar el viaje de "
+                    f"'{Viaje.FINALIZADO}' a '{estado}'."
+                ):
                     self.servicio.actualizar(
                         self.usuario,
                         viaje.pk,
                         estado=estado
                     )
 
+                # Se comprueba que el estado no cambió.
                 viaje.refresh_from_db()
 
                 self.assertEqual(
                     viaje.estado,
                     Viaje.FINALIZADO
                 )
+
+                self.assertTrue(viaje.activo)
+
+    def test_actualizar_rechaza_fecha_fin_con_actividades_fuera(self):
+        """
+        Comprueba que no se pueda reducir la duración
+        de un viaje dejando actividades activas fuera
+        de su nuevo periodo.
+        """
+
+        viaje = crear_viaje(
+            self.usuario,
+            fecha_inicio=date(2026, 12, 10),
+            fecha_fin=date(2026, 12, 20)
+        )
+
+        # Se registra una actividad dentro del periodo original.
+        actividad = ActividadesService().crear(
+            self.usuario,
+            viaje=viaje,
+            nombre="Tour guiado",
+            fecha=date(2026, 12, 18),
+            hora=time(9, 0)
+        )
+
+        fecha_fin_original = viaje.fecha_fin
+        fecha_actividad_original = actividad.fecha
+
+        # Se intenta reducir el periodo del viaje.
+        # La nueva fecha final dejaría la actividad fuera.
+        with self.assertRaisesMessage(
+            ValueError,
+            "No se pueden modificar las fechas del viaje "
+            "porque existen actividades activas fuera del nuevo periodo."
+        ):
+            self.servicio.actualizar(
+                self.usuario,
+                viaje.pk,
+                fecha_fin=date(2026, 12, 15)
+            )
+
+        # Se comprueba que los datos originales se conservaron.
+        viaje.refresh_from_db()
+        actividad.refresh_from_db()
+
+        self.assertEqual(
+            viaje.fecha_fin,
+            fecha_fin_original
+        )
+
+        self.assertEqual(
+            actividad.fecha,
+            fecha_actividad_original
+        )
+
+        self.assertEqual(
+            actividad.viaje_id,
+            viaje.pk
+        )
+
+        self.assertTrue(viaje.activo)
+        self.assertTrue(actividad.activo)
 
 
