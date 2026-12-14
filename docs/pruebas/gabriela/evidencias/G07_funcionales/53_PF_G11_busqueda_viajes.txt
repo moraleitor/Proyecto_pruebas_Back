@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: Viajes (Selenium)
+    # Subtest: F-09 crear un viaje desde el formulario lo guarda en el back
+    ok 1 - F-09 crear un viaje desde el formulario lo guarda en el back
+      ---
+      duration_ms: 707.9606
+      type: 'test'
+      ...
+    # Subtest: F-11 el buscador filtra los viajes por nombre
+    ok 2 - F-11 el buscador filtra los viajes por nombre
+      ---
+      duration_ms: 501.3603
+      type: 'test'
+      ...
+    1..2
+ok 1 - Viajes (Selenium)
+  ---
+  duration_ms: 5541.2142
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5862.6448

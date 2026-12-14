@@ -1,0 +1,22 @@
+﻿PF-G11 - VERIFICACION DEL BUSCADOR
+Verificacion complementaria de los registros originales.
+
+lunes, 14 de diciembre de 2026 12:14:05 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+[
+  {
+    "id_viaje": 2,
+    "nombre": "Viaje a Cartagena",
+    "activo": true,
+    "usuario__usuario": "viajes_mxmt13i2266"
+  },
+  {
+    "id_viaje": 3,
+    "nombre": "Aventura en Medellín",
+    "activo": true,
+    "usuario__usuario": "viajes_mxmt13i2266"
+  }
+]
+
+

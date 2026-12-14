@@ -1,0 +1,9 @@
+﻿PF-G11 - VERIFICACION DEL BUSCADOR
+
+lunes, 14 de diciembre de 2026 12:01:30 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Propietario: viajes_mxmt13i2266
+Viajes del propietario: [{'id_viaje': 2, 'nombre': 'Viaje a Cartagena', 'activo': True}, {'id_viaje': 3, 'nombre': 'Aventura en Medell�n', 'activo': True}]
+
+

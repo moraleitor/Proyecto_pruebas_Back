@@ -1,0 +1,9 @@
+﻿PF-G12 - PERSISTENCIA DE EDICION
+
+lunes, 14 de diciembre de 2026 12:02:26 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Viaje editado: [{'id_viaje': 4, 'nombre': 'Viaje ya editado', 'estado': 'planeado', 'activo': True, 'usuario__usuario': 'viajes_mxmt2h5b380'}]
+Nombre anterior conservado como otro registro: False
+
+
