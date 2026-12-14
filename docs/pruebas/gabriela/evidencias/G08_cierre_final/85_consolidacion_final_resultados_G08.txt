@@ -1,0 +1,80 @@
+﻿TRAVELMATE - CONSOLIDACION FINAL DE PRUEBAS G08
+
+Responsable: Gabriela
+Fecha: 2026-12-14 07:40:53
+
+1. REGRESION DEL BACKEND
+
+Pruebas ejecutadas: 67
+Pruebas aprobadas: 67
+Pruebas fallidas: 0
+Duracion: 91.355 segundos.
+Resultado: APROBADO.
+
+2. REGRESION FUNCIONAL DE FELIPE
+
+Pruebas ejecutadas: 22
+Pruebas aprobadas: 22
+Pruebas fallidas: 0
+Duracion: 59.496 segundos.
+Resultado: APROBADO.
+
+3. REGRESION FUNCIONAL DE GABRIELA
+
+Pruebas de actividades: 8
+Pruebas de integridad de fechas: 5
+Pruebas ejecutadas: 13
+Pruebas aprobadas: 13
+Pruebas fallidas: 0
+Duracion: 103.993 segundos.
+Resultado: APROBADO.
+
+4. RESULTADOS GENERALES
+
+Total de pruebas ejecutadas: 102
+Total de pruebas aprobadas: 102
+Total de pruebas fallidas: 0
+Tasa de aprobacion: 100 por ciento.
+
+5. EVOLUCION DEL BACKEND
+
+Base integrada G00R: 34 pruebas.
+Regresion final G08: 67 pruebas.
+Incremento: 33 pruebas.
+Crecimiento: 97.06 por ciento.
+
+6. ENTORNO DE PRUEBAS
+
+Backend: Django REST Framework.
+Frontend: React y Vite.
+Pruebas funcionales: Selenium WebDriver.
+Base de datos: SQLite local.
+Autenticacion: JWT.
+
+7. LIMITACIONES Y PENDIENTES
+
+El porcentaje de aprobacion no representa
+el porcentaje de cobertura del codigo.
+
+No se realizaron estas regresiones contra
+la base de datos de produccion de Supabase.
+
+La caracterizacion G06.02 permanece conservada
+en Git Stash, pendiente de decision del equipo.
+
+La advertencia de tamano del archivo JavaScript
+no impidio compilar ni ejecutar las pruebas.
+
+8. CONCLUSION
+
+Las regresiones automatizadas del backend
+y las pruebas funcionales ejecutadas finalizaron
+correctamente, sin fallos registrados.
+
+Las reglas de negocio evaluadas, la privacidad,
+la autenticacion y la integridad entre viajes
+y actividades presentan resultados satisfactorios
+dentro del alcance de las pruebas realizadas.
+
+RESULTADO FINAL: APROBADO.
+

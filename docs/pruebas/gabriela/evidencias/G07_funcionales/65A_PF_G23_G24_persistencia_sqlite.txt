@@ -1,0 +1,10 @@
+﻿PF-G23 Y PF-G24 - PERSISTENCIA
+
+lunes, 14 de diciembre de 2026 1:01:58 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Viajes de prueba: 4
+[{'id_viaje': 25, 'nombre': 'Viaje funcional Gabriela', 'fecha_inicio': datetime.date(2026, 12, 10), 'fecha_fin': datetime.date(2026, 12, 20), 'usuario__usuario': 'g23_mxmv0sd2819'}, {'id_viaje': 26, 'nombre': 'Viaje funcional Gabriela', 'fecha_inicio': datetime.date(2026, 12, 10), 'fecha_fin': datetime.date(2026, 12, 20), 'usuario__usuario': 'g23_mxmv19w1127'}, {'id_viaje': 27, 'nombre': 'Viaje funcional Gabriela', 'fecha_inicio': datetime.date(2026, 12, 10), 'fecha_fin': datetime.date(2026, 12, 20), 'usuario__usuario': 'g24_mxmv5f5i543'}, {'id_viaje': 28, 'nombre': 'Viaje funcional Gabriela', 'fecha_inicio': datetime.date(2026, 12, 10), 'fecha_fin': datetime.date(2026, 12, 20), 'usuario__usuario': 'g24_mxmv6ov6448'}]
+Actividades registradas: 0
+
+

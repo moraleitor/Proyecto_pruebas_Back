@@ -1,0 +1,11 @@
+﻿PF-G28 - PRIVACIDAD DE ACTIVIDADES SQLITE
+
+lunes, 14 de diciembre de 2026 1:47:12 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Viajes: 4
+Actividades: 4
+Actividades activas: 4
+[{'id_actividad': 18, 'viaje_id': 49, 'viaje__usuario__usuario': 'g28a_mxmws65l794', 'nombre': 'Actividad privada usuario A', 'fecha': datetime.date(2026, 12, 15), 'activo': True}, {'id_actividad': 19, 'viaje_id': 50, 'viaje__usuario__usuario': 'g28b_mxmws8rv989', 'nombre': 'Actividad privada usuario B', 'fecha': datetime.date(2026, 12, 16), 'activo': True}, {'id_actividad': 20, 'viaje_id': 51, 'viaje__usuario__usuario': 'g28a_mxmwt5c979', 'nombre': 'Actividad privada usuario A', 'fecha': datetime.date(2026, 12, 15), 'activo': True}, {'id_actividad': 21, 'viaje_id': 52, 'viaje__usuario__usuario': 'g28b_mxmwt82r337', 'nombre': 'Actividad privada usuario B', 'fecha': datetime.date(2026, 12, 16), 'activo': True}]
+
+

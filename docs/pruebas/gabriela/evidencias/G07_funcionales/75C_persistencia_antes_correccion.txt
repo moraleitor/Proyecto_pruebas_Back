@@ -1,0 +1,13 @@
+﻿PF-G29 Y PF-G30 - VIAJES CERRADOS SQLITE
+
+lunes, 14 de diciembre de 2026 2:05:39 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Viajes totales: 0
+Viajes finalizados: 0
+Viajes cancelados: 0
+Viajes activos: 0
+Actividades registradas: 0
+[]
+
+

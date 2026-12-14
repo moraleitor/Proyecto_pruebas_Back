@@ -1,0 +1,20 @@
+﻿G07 - VERIFICACION DEL CODIGO DEPURADO
+
+lunes, 14 de diciembre de 2026 2:41:44 a. m.
+
+Validacion de sintaxis:
+Codigo de salida: 0
+
+Cantidad de suites:
+1
+
+Cantidad de pruebas:
+8
+
+Declaraciones de cambiarEstadoViaje:
+1
+
+Declaraciones de verificarBloqueoViajeCerrado:
+1
+
+

@@ -1,0 +1,36 @@
+TAP version 13
+# [UI] Formulario cerrado despues de guardar.
+# [Persistencia] Viaje: 94
+# [Persistencia] Usuario: g34_mxmzpo6p409
+# [Persistencia] Inicio: 2026-12-12
+# [Persistencia] Fin: 2026-12-18
+# [Persistencia] Actividad: 51
+# [Persistencia] Fecha actividad: 2026-12-12
+# [Persistencia] Actividad activa y conservada.
+# [Persistencia] Actividad: 52
+# [Persistencia] Fecha actividad: 2026-12-18
+# [Persistencia] Actividad activa y conservada.
+# [PF-G34] Reduccion compatible aprobada.
+# [PF-G34] Las dos actividades permanecen activas.
+# Subtest: Integridad de fechas - Gabriela (Selenium)
+    # Subtest: PF-G34 permite reducir fechas cuando las actividades permanecen dentro
+    ok 1 - PF-G34 permite reducir fechas cuando las actividades permanecen dentro
+      ---
+      duration_ms: 4309.5071
+      type: 'test'
+      ...
+    1..1
+ok 1 - Integridad de fechas - Gabriela (Selenium)
+  ---
+  duration_ms: 5022.3641
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5336.1732

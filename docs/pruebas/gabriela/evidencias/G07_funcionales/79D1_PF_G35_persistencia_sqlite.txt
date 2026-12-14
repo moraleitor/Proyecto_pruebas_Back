@@ -1,0 +1,12 @@
+﻿PF-G35 - PERSISTENCIA EN SQLITE
+
+lunes, 14 de diciembre de 2026 3:09:35 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Total viajes: 1
+[{'id_viaje': 95, 'usuario__usuario': 'g35_mxmzracr836', 'nombre': 'Viaje integridad Gabriela', 'fecha_inicio': datetime.date(2026, 12, 10), 'fecha_fin': datetime.date(2026, 12, 15), 'estado': 'planeado', 'activo': True}]
+Actividades:
+[{'id_actividad': 53, 'viaje_id': 95, 'nombre': 'Tour de integridad', 'fecha': datetime.date(2026, 12, 18), 'activo': False}]
+Codigo de salida: 0
+
+

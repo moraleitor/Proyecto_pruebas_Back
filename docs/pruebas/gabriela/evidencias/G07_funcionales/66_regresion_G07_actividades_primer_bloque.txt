@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: Actividades - Gabriela (Selenium)
+    # Subtest: PF-G23 rechaza una actividad anterior al viaje
+    ok 1 - PF-G23 rechaza una actividad anterior al viaje
+      ---
+      duration_ms: 3954.0426
+      type: 'test'
+      ...
+    # Subtest: PF-G24 rechaza una actividad posterior al viaje
+    ok 2 - PF-G24 rechaza una actividad posterior al viaje
+      ---
+      duration_ms: 3569.4836
+      type: 'test'
+      ...
+    1..2
+ok 1 - Actividades - Gabriela (Selenium)
+  ---
+  duration_ms: 8321.9851
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8624.752

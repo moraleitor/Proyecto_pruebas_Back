@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: Autenticación (Selenium)
+    # Subtest: F-03 el registro con un usuario ya existente muestra un error
+    ok 1 - F-03 el registro con un usuario ya existente muestra un error
+      ---
+      duration_ms: 2715.3843
+      type: 'test'
+      ...
+    1..1
+ok 1 - Autenticación (Selenium)
+  ---
+  duration_ms: 3403.9229
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3783.6208

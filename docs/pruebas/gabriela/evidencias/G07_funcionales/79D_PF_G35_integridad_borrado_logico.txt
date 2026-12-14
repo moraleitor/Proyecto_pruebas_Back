@@ -1,0 +1,47 @@
+TAP version 13
+# [Persistencia] Viaje: 95
+# [Persistencia] Actividad: 53
+# [Persistencia] Usuario: g35_mxmzracr836
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-18
+# [PF-G35] Primer intento rechazado correctamente.
+# [API] HTTP 400: modificación incompatible rechazada.
+# [Persistencia] Viaje: 95
+# [Persistencia] Actividad: 53
+# [Persistencia] Usuario: g35_mxmzracr836
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-18
+# [API] HTTP 204: actividad desactivada.
+# [API] HTTP 404: actividad desactivada no disponible.
+# [UI] Formulario cerrado despues de guardar.
+# [Persistencia] Viaje: 95
+# [Persistencia] Usuario: g35_mxmzracr836
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-15
+# [Persistencia] Actividad desactivada: 53
+# [PF-G35] Segundo intento aprobado correctamente.
+# [PF-G35] Viaje actualizado y actividad fuera del listado.
+# Subtest: Integridad de fechas - Gabriela (Selenium)
+    # Subtest: PF-G35 permite modificar las fechas despues de desactivar una actividad incompatible
+    ok 1 - PF-G35 permite modificar las fechas despues de desactivar una actividad incompatible
+      ---
+      duration_ms: 5410.3043
+      type: 'test'
+      ...
+    1..1
+ok 1 - Integridad de fechas - Gabriela (Selenium)
+  ---
+  duration_ms: 6106.5826
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6418.8171

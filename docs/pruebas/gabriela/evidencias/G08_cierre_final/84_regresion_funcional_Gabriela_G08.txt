@@ -1,0 +1,174 @@
+TAP version 13
+# Subtest: Actividades - Gabriela (Selenium)
+    # Subtest: PF-G23 rechaza una actividad anterior al viaje
+    ok 1 - PF-G23 rechaza una actividad anterior al viaje
+      ---
+      duration_ms: 7180.8085
+      type: 'test'
+      ...
+    # Subtest: PF-G24 rechaza una actividad posterior al viaje
+    ok 2 - PF-G24 rechaza una actividad posterior al viaje
+      ---
+      duration_ms: 6341.2005
+      type: 'test'
+      ...
+    # Subtest: PF-G25 permite actividades en las fechas limite del viaje
+    ok 3 - PF-G25 permite actividades en las fechas limite del viaje
+      ---
+      duration_ms: 8263.8899
+      type: 'test'
+      ...
+    # Subtest: PF-G26 permite editar una actividad existente
+    ok 4 - PF-G26 permite editar una actividad existente
+      ---
+      duration_ms: 7123.2691
+      type: 'test'
+      ...
+    # Subtest: PF-G27 permite eliminar logicamente una actividad
+    ok 5 - PF-G27 permite eliminar logicamente una actividad
+      ---
+      duration_ms: 6921.0953
+      type: 'test'
+      ...
+    # Subtest: PF-G28 protege las actividades de otros usuarios
+    ok 6 - PF-G28 protege las actividades de otros usuarios
+      ---
+      duration_ms: 12047.0171
+      type: 'test'
+      ...
+    # Subtest: PF-G29 impide crear actividades en viajes finalizados
+    ok 7 - PF-G29 impide crear actividades en viajes finalizados
+      ---
+      duration_ms: 6385.804
+      type: 'test'
+      ...
+    # Subtest: PF-G30 impide crear actividades en viajes cancelados
+    ok 8 - PF-G30 impide crear actividades en viajes cancelados
+      ---
+      duration_ms: 6613.6172
+      type: 'test'
+      ...
+    1..8
+ok 1 - Actividades - Gabriela (Selenium)
+  ---
+  duration_ms: 64441.8347
+  type: 'suite'
+  ...
+# [Persistencia] Viaje: 116
+# [Persistencia] Actividad: 67
+# [Persistencia] Usuario: g31_mxn99q8d718
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-18
+# [API] HTTP 400: modificación incompatible rechazada.
+# [Persistencia] Viaje: 116
+# [Persistencia] Actividad: 67
+# [Persistencia] Usuario: g31_mxn99q8d718
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-18
+# Subtest: Integridad de fechas - Gabriela (Selenium)
+    # Subtest: PF-G31 rechaza reducir la fecha final dejando actividades fuera
+    ok 1 - PF-G31 rechaza reducir la fecha final dejando actividades fuera
+      ---
+      duration_ms: 7756.0335
+      type: 'test'
+      ...
+# [Persistencia] Viaje: 117
+# [Persistencia] Actividad: 68
+# [Persistencia] Usuario: g32_mxn99w7u955
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-12
+# [API] HTTP 400: modificación incompatible rechazada.
+# [Persistencia] Viaje: 117
+# [Persistencia] Actividad: 68
+# [Persistencia] Usuario: g32_mxn99w7u955
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-12
+    # Subtest: PF-G32 rechaza aumentar la fecha inicial dejando actividades fuera
+    ok 2 - PF-G32 rechaza aumentar la fecha inicial dejando actividades fuera
+      ---
+      duration_ms: 7678.8869
+      type: 'test'
+      ...
+# [UI] Formulario cerrado despues de guardar.
+# [Persistencia] Viaje: 118
+# [Persistencia] Usuario: g33_mxn9a255364
+# [Persistencia] Inicio: 2026-12-08
+# [Persistencia] Fin: 2026-12-22
+# [Persistencia] Actividad: 69
+# [Persistencia] Fecha actividad: 2026-12-18
+# [Persistencia] Actividad activa y conservada.
+# [PF-G33] Ampliacion del viaje aprobada.
+    # Subtest: PF-G33 permite ampliar las fechas conservando las actividades
+    ok 3 - PF-G33 permite ampliar las fechas conservando las actividades
+      ---
+      duration_ms: 6805.9335
+      type: 'test'
+      ...
+# [UI] Formulario cerrado despues de guardar.
+# [Persistencia] Viaje: 119
+# [Persistencia] Usuario: g34_mxn9a7e723
+# [Persistencia] Inicio: 2026-12-12
+# [Persistencia] Fin: 2026-12-18
+# [Persistencia] Actividad: 70
+# [Persistencia] Fecha actividad: 2026-12-12
+# [Persistencia] Actividad activa y conservada.
+# [Persistencia] Actividad: 71
+# [Persistencia] Fecha actividad: 2026-12-18
+# [Persistencia] Actividad activa y conservada.
+# [PF-G34] Reduccion compatible aprobada.
+# [PF-G34] Las dos actividades permanecen activas.
+    # Subtest: PF-G34 permite reducir fechas cuando las actividades permanecen dentro
+    ok 4 - PF-G34 permite reducir fechas cuando las actividades permanecen dentro
+      ---
+      duration_ms: 6677.0774
+      type: 'test'
+      ...
+# [Persistencia] Viaje: 120
+# [Persistencia] Actividad: 72
+# [Persistencia] Usuario: g35_mxn9acjp810
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-18
+# [PF-G35] Primer intento rechazado correctamente.
+# [API] HTTP 400: modificación incompatible rechazada.
+# [Persistencia] Viaje: 120
+# [Persistencia] Actividad: 72
+# [Persistencia] Usuario: g35_mxn9acjp810
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-18
+# [API] HTTP 204: actividad desactivada.
+# [API] HTTP 404: actividad desactivada no disponible.
+# [UI] Formulario cerrado despues de guardar.
+# [Persistencia] Viaje: 120
+# [Persistencia] Usuario: g35_mxn9acjp810
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-15
+# [Persistencia] Actividad desactivada: 72
+# [PF-G35] Segundo intento aprobado correctamente.
+# [PF-G35] Viaje actualizado y actividad fuera del listado.
+    # Subtest: PF-G35 permite modificar las fechas despues de desactivar una actividad incompatible
+    ok 5 - PF-G35 permite modificar las fechas despues de desactivar una actividad incompatible
+      ---
+      duration_ms: 8452.3095
+      type: 'test'
+      ...
+    1..5
+ok 2 - Integridad de fechas - Gabriela (Selenium)
+  ---
+  duration_ms: 38340.917
+  type: 'suite'
+  ...
+1..2
+# tests 13
+# suites 2
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103993.4204

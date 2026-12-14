@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Actividades - Gabriela (Selenium)
+    # Subtest: PF-G30 impide crear actividades en viajes cancelados
+    not ok 1 - PF-G30 impide crear actividades en viajes cancelados
+      ---
+      duration_ms: 1.7015
+      type: 'test'
+      location: 'C:\\Users\\bauti\\OneDrive\\Documentos\\pruebastravelmate_UI\\Proyecto_pruebas_UI\\tests\\functional\\gabriela\\actividades.test.mjs:1317:3'
+      failureType: 'testCodeFailure'
+      error: 'verificarBloqueoViajeCerrado is not defined'
+      code: 'ERR_TEST_FAILURE'
+      name: 'ReferenceError'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Users/bauti/OneDrive/Documentos/pruebastravelmate_UI/Proyecto_pruebas_UI/tests/functional/gabriela/actividades.test.mjs:1319:5)
+        Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+        Test.run (node:internal/test_runner/test:1432:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        async Promise.all (index 7)
+        async Suite.run (node:internal/test_runner/test:1935:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+      ...
+    1..1
+not ok 1 - Actividades - Gabriela (Selenium)
+  ---
+  duration_ms: 1064.5088
+  type: 'suite'
+  location: 'C:\\Users\\bauti\\OneDrive\\Documentos\\pruebastravelmate_UI\\Proyecto_pruebas_UI\\tests\\functional\\gabriela\\actividades.test.mjs:39:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1340.7212

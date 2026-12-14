@@ -1,0 +1,10 @@
+﻿PF-G26 - PERSISTENCIA SQLITE
+
+lunes, 14 de diciembre de 2026 1:31:46 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Viajes: 2
+Actividades: 2
+[{'id_actividad': 10, 'viaje_id': 40, 'nombre': 'Tour cultural actualizado', 'fecha': datetime.date(2026, 12, 18), 'hora': datetime.time(15, 30), 'descripcion': 'Nuevo recorrido cultural', 'activo': True}, {'id_actividad': 11, 'viaje_id': 41, 'nombre': 'Tour cultural actualizado', 'fecha': datetime.date(2026, 12, 18), 'hora': datetime.time(15, 30), 'descripcion': 'Nuevo recorrido cultural', 'activo': True}]
+
+

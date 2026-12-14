@@ -1,0 +1,11 @@
+﻿ÔûÂ Autenticaci├│n (Selenium)
+  Ô£ö F-01 una ruta protegida sin sesi├│n manda al login (1009.1093ms)
+Ô£ö Autenticaci├│n (Selenium) (1734.9359ms)
+Ôä╣ tests 1
+Ôä╣ suites 1
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 2026.49

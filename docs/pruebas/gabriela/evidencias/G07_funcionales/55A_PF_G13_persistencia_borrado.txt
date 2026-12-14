@@ -1,0 +1,10 @@
+﻿PF-G13 - VERIFICACION DE BORRADO LOGICO
+
+lunes, 14 de diciembre de 2026 12:03:15 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Registro conservado: True
+ID: 5
+Activo: False
+
+

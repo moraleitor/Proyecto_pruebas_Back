@@ -1,0 +1,8 @@
+﻿PF-G09 - PERSISTENCIA DE VIAJES
+
+domingo, 13 de diciembre de 2026 11:47:07 p. m.
+18 objects imported automatically (use -v 2 for details).
+
+[{'id_viaje': 1, 'nombre': 'Viaje a Cartagena', 'fecha_inicio': datetime.date(2026, 12, 10), 'fecha_fin': datetime.date(2026, 12, 20), 'presupuesto': Decimal('1500000.00'), 'estado': 'planeado', 'activo': True, 'usuario__usuario': 'viajes_mxmsipqj360'}]
+
+
