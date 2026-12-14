@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: Actividades - Gabriela (Selenium)
+    # Subtest: PF-G23 rechaza una actividad anterior al viaje
+    ok 1 - PF-G23 rechaza una actividad anterior al viaje
+      ---
+      duration_ms: 4002.1842
+      type: 'test'
+      ...
+    # Subtest: PF-G24 rechaza una actividad posterior al viaje
+    ok 2 - PF-G24 rechaza una actividad posterior al viaje
+      ---
+      duration_ms: 3408.4484
+      type: 'test'
+      ...
+    # Subtest: PF-G25 permite actividades en las fechas limite del viaje
+    ok 3 - PF-G25 permite actividades en las fechas limite del viaje
+      ---
+      duration_ms: 4380.8591
+      type: 'test'
+      ...
+    # Subtest: PF-G26 permite editar una actividad existente
+    ok 4 - PF-G26 permite editar una actividad existente
+      ---
+      duration_ms: 3665.7274
+      type: 'test'
+      ...
+    # Subtest: PF-G27 permite eliminar logicamente una actividad
+    ok 5 - PF-G27 permite eliminar logicamente una actividad
+      ---
+      duration_ms: 3534.6874
+      type: 'test'
+      ...
+    # Subtest: PF-G28 protege las actividades de otros usuarios
+    ok 6 - PF-G28 protege las actividades de otros usuarios
+      ---
+      duration_ms: 6920.2545
+      type: 'test'
+      ...
+    1..6
+ok 1 - Actividades - Gabriela (Selenium)
+  ---
+  duration_ms: 26630.397
+  type: 'suite'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27106.6122
