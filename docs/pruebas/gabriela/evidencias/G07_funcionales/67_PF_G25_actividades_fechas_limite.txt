@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: Actividades - Gabriela (Selenium)
+    # Subtest: PF-G25 permite actividades en las fechas limite del viaje
+    ok 1 - PF-G25 permite actividades en las fechas limite del viaje
+      ---
+      duration_ms: 4856.3711
+      type: 'test'
+      ...
+    1..1
+ok 1 - Actividades - Gabriela (Selenium)
+  ---
+  duration_ms: 5569.1785
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5850.4253
