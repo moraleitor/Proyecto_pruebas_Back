@@ -19,5 +19,5 @@ class SitiosCulturalesApi(CrudApi):
     service = SitiosCulturalesService()
     # Nombre usado en los mensajes de "no encontrado"
     nombre_recurso = "Sitio cultural"
-    # Filtro permitido en el listado
+    # Filtro permitido en el listado establecido
     filtros_permitidos = ("destino",)
