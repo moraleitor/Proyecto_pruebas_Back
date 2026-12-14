@@ -1,0 +1,46 @@
+﻿REGISTRO DE INCIDENCIAS G08
+Proyecto: TravelMate
+Responsable: Gabriela
+Fecha: 2026-12-14 07:31:46
+
+INC-G08-01
+
+Error:
+Port 3000 is already in use.
+
+Causa:
+Se intento iniciar nuevamente el servidor Vite
+cuando el puerto 3000 ya se encontraba ocupado.
+
+Verificacion:
+Frontend HTTP: 200.
+Backend HTTP sin autenticacion: 401.
+Regresion funcional de Felipe: 22/22 aprobadas.
+
+Correccion:
+Comprobar la disponibilidad de los servidores
+antes de intentar iniciarlos nuevamente.
+
+Estado:
+Incidencia no bloqueante. Ejecucion continuada
+correctamente con el servidor disponible.
+
+Clasificacion:
+Incidencia de ejecucion del entorno.
+No corresponde a un defecto funcional confirmado
+de TravelMate.
+
+OBS-G08-01
+
+Advertencia:
+Archivo JavaScript superior a 500 kB.
+
+Resultado:
+Compilacion exitosa en 7.20 segundos.
+Codigo de salida: 0.
+
+Clasificacion:
+Observacion de rendimiento no bloqueante.
+Se recomienda evaluar la division de codigo
+en una futura mejora del proyecto.
+

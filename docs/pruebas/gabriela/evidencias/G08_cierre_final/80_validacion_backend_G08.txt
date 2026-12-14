@@ -1,0 +1,56 @@
+﻿G08 - VALIDACION TECNICA FINAL DEL BACKEND
+
+Fecha:
+
+lunes, 14 de diciembre de 2026 3:21:35 a. m.
+
+Rama actual:
+gabriela-reglas-negocio-pruebas-funcionales
+
+Commit actual:
+cca9b89 Guardar evidencias finales de pruebas funcionales de integridad de fechas G07
+
+Estado del repositorio:
+On branch gabriela-reglas-negocio-pruebas-funcionales
+Your branch is up to date with 'origin/gabriela-reglas-negocio-pruebas-funcionales'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docs/pruebas/gabriela/evidencias/G08_cierre_final/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+Version de Python:
+Python 3.12.5
+
+Version de Django:
+6.1.4
+
+Verificacion de Django:
+System check identified no issues (0 silenced).
+Codigo de salida: 0
+
+Base de datos:
+18 objects imported automatically (use -v 2 for details).
+
+[('default', 'django.db.backends.sqlite3')]
+
+Verificacion de cambios en modelos:
+No changes detected
+Codigo de salida: 0
+
+Migraciones pendientes:
+Codigo de salida: 0
+
+Dependencias:
+No broken requirements found.
+Codigo de salida: 0
+
+Trabajo pendiente conservado:
+stash@{0}: On gabriela-reglas-negocio-pruebas-funcionales: G06.02 Caracterizacion pendiente de viajes cerrados
+
+Archivos locales ignorados:
+.env
+db.sqlite3
+
+
