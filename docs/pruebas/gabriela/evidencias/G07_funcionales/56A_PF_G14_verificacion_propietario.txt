@@ -1,0 +1,8 @@
+﻿PF-G14 - VERIFICACION DE PROPIEDAD
+
+lunes, 14 de diciembre de 2026 12:04:22 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Viaje privado: [{'id_viaje': 6, 'nombre': 'Viaje privado ajeno', 'activo': True, 'usuario__usuario': 'ajeno_mxmt52cg682'}]
+
+

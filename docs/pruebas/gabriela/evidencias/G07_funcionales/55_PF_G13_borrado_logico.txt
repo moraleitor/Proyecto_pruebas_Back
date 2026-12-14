@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: Viajes (Selenium)
+    # Subtest: F-13 eliminar un viaje es un borrado lógico: desaparece de la lista y del back
+    ok 1 - F-13 eliminar un viaje es un borrado lógico: desaparece de la lista y del back
+      ---
+      duration_ms: 788.8392
+      type: 'test'
+      ...
+    1..1
+ok 1 - Viajes (Selenium)
+  ---
+  duration_ms: 4642.9166
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4960.7047
