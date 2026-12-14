@@ -23,7 +23,7 @@ class GastosApi(CrudApi):
     Al crear o consultar un gasto también informa si el viaje está en alerta de presupuesto.
     """
 
-    # Serializer que valida los datos del gasto
+    # Serializer que valida los datos del gastos
     serializer_class = GastosSerializer
     # Servicio con las reglas de negocio de los gastos
     service = GastosService()
@@ -48,7 +48,7 @@ class GastosApi(CrudApi):
 
 class GastoDecisionApi(APIView):
     """
-    Esta clase sirve para que el dueño del viaje apruebe o rechace un gasto pendiente.
+    Esta clase sirve para que el dueño del viaje acepte o rechace un gasto pendiente.
     """
 
     # Solo usuarios autenticados
