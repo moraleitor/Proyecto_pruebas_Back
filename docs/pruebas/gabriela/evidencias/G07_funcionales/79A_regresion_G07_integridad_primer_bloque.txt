@@ -1,0 +1,55 @@
+TAP version 13
+# [Persistencia] Viaje: 91
+# [Persistencia] Actividad: 48
+# [Persistencia] Usuario: g31_mxmzczyh391
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-18
+# [API] HTTP 400: modificación incompatible rechazada.
+# [Persistencia] Viaje: 91
+# [Persistencia] Actividad: 48
+# [Persistencia] Usuario: g31_mxmzczyh391
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-18
+# Subtest: Integridad de fechas - Gabriela (Selenium)
+    # Subtest: PF-G31 rechaza reducir la fecha final dejando actividades fuera
+    ok 1 - PF-G31 rechaza reducir la fecha final dejando actividades fuera
+      ---
+      duration_ms: 4470.3042
+      type: 'test'
+      ...
+# [Persistencia] Viaje: 92
+# [Persistencia] Actividad: 49
+# [Persistencia] Usuario: g32_mxmzd3en529
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-12
+# [API] HTTP 400: modificación incompatible rechazada.
+# [Persistencia] Viaje: 92
+# [Persistencia] Actividad: 49
+# [Persistencia] Usuario: g32_mxmzd3en529
+# [Persistencia] Inicio: 2026-12-10
+# [Persistencia] Fin: 2026-12-20
+# [Persistencia] Fecha actividad: 2026-12-12
+    # Subtest: PF-G32 rechaza aumentar la fecha inicial dejando actividades fuera
+    ok 2 - PF-G32 rechaza aumentar la fecha inicial dejando actividades fuera
+      ---
+      duration_ms: 3900.191
+      type: 'test'
+      ...
+    1..2
+ok 1 - Integridad de fechas - Gabriela (Selenium)
+  ---
+  duration_ms: 9094.25
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9429.1503

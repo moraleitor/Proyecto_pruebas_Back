@@ -1,0 +1,12 @@
+﻿PF-G33 - PERSISTENCIA EN SQLITE
+
+lunes, 14 de diciembre de 2026 3:09:32 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Total viajes: 1
+[{'id_viaje': 93, 'usuario__usuario': 'g33_mxmznv0v785', 'nombre': 'Viaje integridad Gabriela', 'fecha_inicio': datetime.date(2026, 12, 8), 'fecha_fin': datetime.date(2026, 12, 22), 'estado': 'planeado', 'activo': True}]
+Actividades:
+[{'id_actividad': 50, 'viaje_id': 93, 'nombre': 'Tour de integridad', 'fecha': datetime.date(2026, 12, 18), 'activo': True}]
+Codigo de salida: 0
+
+
