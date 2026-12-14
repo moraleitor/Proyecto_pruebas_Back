@@ -385,3 +385,57 @@ busqueda, edicion, borrado logico y privacidad.
 No se identificaron nuevos defectos funcionales
 confirmados en los casos ejecutados.
 
+
+ACTUALIZACION OBS-G07-05 - PF-G17
+
+Fecha: 14 de diciembre de 2026.
+
+Durante la prueba funcional de creacion de
+actividades se observaron nuevamente mensajes
+Broken pipe en el servidor Django.
+
+Resultados verificados:
+
+- Registro del usuario mediante HTTP 201.
+- Autenticacion mediante HTTP 200.
+- Creacion del viaje mediante HTTP 201.
+- Creacion de la actividad mediante HTTP 201.
+- Consulta posterior mediante HTTP 200.
+- Persistencia confirmada en SQLite.
+- Selenium: 1 prueba aprobada y 0 fallos.
+- Codigo de salida: 0.
+
+Estado:
+Observacion recurrente no bloqueante.
+
+Causa especifica pendiente de confirmar.
+No constituye un defecto funcional confirmado.
+
+
+AVANCE G07.03
+
+Caso: PF-G17 - Creacion de actividades.
+Resultado: Aprobada.
+
+Actividad ID: 1.
+Viaje ID: 17.
+Nombre: Paseo en lancha.
+Descripcion: Islas del Rosario.
+Fecha: 2026-12-12.
+Hora: 09:00.
+Activo: True.
+
+Intervalo del viaje:
+2026-12-10 a 2026-12-20.
+
+Fecha dentro del viaje: True.
+
+Duracion del caso: 765.912 ms.
+Duracion total: 5248.6227 ms.
+
+Se verifico la creacion de actividades desde
+la interfaz grafica, la API REST y SQLite.
+
+No se identificaron nuevos defectos funcionales
+confirmados durante esta prueba.
+

@@ -1,0 +1,10 @@
+﻿PF-G17 - PERSISTENCIA DE ACTIVIDADES
+
+lunes, 14 de diciembre de 2026 12:21:02 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Actividad encontrada: True
+[{'id_actividad': 1, 'nombre': 'Paseo en lancha', 'descripcion': 'Islas del Rosario', 'fecha': datetime.date(2026, 12, 12), 'hora': datetime.time(9, 0), 'activo': True, 'viaje_id': 17, 'viaje__nombre': 'Cartagena', 'viaje__fecha_inicio': datetime.date(2026, 12, 10), 'viaje__fecha_fin': datetime.date(2026, 12, 20), 'viaje__usuario__usuario': 'modulos_mxmtqks129'}]
+Fecha dentro del viaje: True
+
+
