@@ -54,8 +54,12 @@ El caso F-04 no valida de forma aislada el correo.
 El caso F-08 verifica el cierre de sesion desde la
 interfaz, no la revocacion de tokens JWT emitidos.
 
-No se dispone de una captura HTTP especifica
-del intento de contrasena incorrecta de F-06.
+La revision posterior de los registros de Django
+confirmo una respuesta HTTP 401 ante el intento
+de inicio de sesion con contrasena incorrecta.
+
+Esta respuesta se observo tanto en la ejecucion
+individual como en la regresion de autenticacion.
 
 ## Conclusion
 

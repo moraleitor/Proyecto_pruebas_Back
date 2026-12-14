@@ -235,3 +235,153 @@ Duracion total: 16799.9498 ms.
 No se identificaron nuevos defectos
 funcionales confirmados en este bloque.
 
+
+ACTUALIZACION OBS-G07-05
+
+Durante PF-G09 se observaron nuevamente
+mensajes Broken pipe en el servidor Django.
+
+Verificaciones:
+- Creacion del viaje mediante HTTP 201.
+- Consulta posterior mediante HTTP 200.
+- Persistencia del viaje en SQLite.
+- Selenium: 1 prueba aprobada y 0 fallos.
+
+Estado: Observacion recurrente no bloqueante.
+Causa especifica pendiente de confirmar.
+
+
+VERIFICACION COMPLEMENTARIA PF-G06
+
+Se confirmo en los registros del servidor
+que el intento de inicio de sesion con una
+contrasena incorrecta devuelve HTTP 401.
+
+El comportamiento se observo en la ejecucion
+individual y en la regresion de autenticacion.
+
+Resultado: Comportamiento esperado.
+
+
+AVANCE G07.02
+
+PF-G09: Creacion de viajes.
+Resultado: Aprobada.
+Persistencia confirmada en SQLite.
+ID del viaje: 1.
+
+PF-G10: Rechazo de fechas invertidas.
+Resultado: Aprobada.
+Viaje invalido almacenado: False.
+
+No se identificaron nuevos defectos
+funcionales confirmados en estos casos.
+
+
+ACTUALIZACION OBS-G07-03
+
+Durante PF-G12 volvieron a aparecer mensajes
+SharedImageManager::ProduceSkia de Chrome.
+
+Resultado:
+Prueba aprobada y codigo de salida 0.
+
+Estado: Observacion recurrente no bloqueante.
+
+
+ACTUALIZACION OBS-G07-04
+
+Se detectaron caracteres incorrectos al almacenar
+el nombre Aventura en Medellin en el archivo 53A.
+
+La consulta original de SQLite mostro correctamente
+el nombre con su acento.
+
+Clasificacion:
+Incidencia de codificacion de la evidencia.
+No constituye un defecto confirmado de persistencia.
+
+Accion:
+Generar evidencia complementaria 53B con UTF-8
+y consultar los registros originales 2 y 3.
+
+
+ACTUALIZACION OBS-G07-05
+
+Se observaron mensajes Broken pipe durante
+las pruebas funcionales de borrado logico
+y privacidad de viajes.
+
+PF-G13:
+DELETE /viajes/5/ devuelve HTTP 204.
+GET /viajes/5/ devuelve HTTP 404.
+Registro conservado en SQLite con activo=False.
+
+PF-G14:
+GET /viajes/6/ devuelve HTTP 404 al usuario ajeno.
+El viaje permanece activo y pertenece a otro usuario.
+
+Estado: Observacion recurrente no bloqueante.
+Causa especifica pendiente de confirmar.
+
+
+OBS-G07-08
+
+Mensaje:
+Message 0 rejected by interface blink.mojom.WidgetHost.
+
+Contexto:
+Ejecucion de PF-G13 mediante Selenium y Chrome.
+
+Resultado:
+Una prueba aprobada.
+Cero fallos.
+Codigo de salida 0.
+
+Clasificacion:
+Observacion del entorno del navegador.
+Causa especifica pendiente de confirmar.
+
+Estado: No bloqueante.
+
+
+OBS-G07-09
+
+Advertencia:
+LF will be replaced by CRLF.
+
+Contexto:
+Ejecucion de git diff --check sobre los
+archivos 38 y 50.
+
+Clasificacion:
+Advertencia de conversion de finales de linea.
+
+Estado: No bloqueante.
+No corresponde a un defecto funcional.
+
+
+CIERRE G07.02
+
+Casos funcionales de viajes aprobados: 6 de 6.
+
+Regresion de viajes:
+6 pruebas aprobadas.
+0 fallos.
+0 cancelaciones.
+Duracion: 8877.7084 ms.
+Codigo de salida: 0.
+
+Regresion acumulada:
+14 pruebas aprobadas.
+0 fallos.
+0 cancelaciones.
+Duracion: 23393.8074 ms.
+Codigo de salida: 0.
+
+Se verificaron las reglas de creacion, fechas,
+busqueda, edicion, borrado logico y privacidad.
+
+No se identificaron nuevos defectos funcionales
+confirmados en los casos ejecutados.
+
