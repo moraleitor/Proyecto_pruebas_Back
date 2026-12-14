@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: Autenticación (Selenium)
+    # Subtest: F-01 una ruta protegida sin sesión manda al login
+    ok 1 - F-01 una ruta protegida sin sesión manda al login
+      ---
+      duration_ms: 965.057
+      type: 'test'
+      ...
+    # Subtest: F-02 el registro crea la cuenta y entra a la aplicación
+    ok 2 - F-02 el registro crea la cuenta y entra a la aplicación
+      ---
+      duration_ms: 1362.1792
+      type: 'test'
+      ...
+    # Subtest: F-03 el registro con un usuario ya existente muestra un error
+    ok 3 - F-03 el registro con un usuario ya existente muestra un error
+      ---
+      duration_ms: 2328.8044
+      type: 'test'
+      ...
+    # Subtest: F-04 el registro valida el formato del usuario antes de enviar
+    ok 4 - F-04 el registro valida el formato del usuario antes de enviar
+      ---
+      duration_ms: 420.0559
+      type: 'test'
+      ...
+    # Subtest: F-05 el login correcto entra a la lista de viajes y muestra el nombre
+    ok 5 - F-05 el login correcto entra a la lista de viajes y muestra el nombre
+      ---
+      duration_ms: 2858.319
+      type: 'test'
+      ...
+    # Subtest: F-06 el login con contraseña incorrecta muestra un error y no entra
+    ok 6 - F-06 el login con contraseña incorrecta muestra un error y no entra
+      ---
+      duration_ms: 2754.7027
+      type: 'test'
+      ...
+    # Subtest: F-07 el login con campos vacíos muestra los errores de cada campo
+    ok 7 - F-07 el login con campos vacíos muestra los errores de cada campo
+      ---
+      duration_ms: 334.1263
+      type: 'test'
+      ...
+    # Subtest: F-08 cerrar sesión devuelve al login y bloquea las rutas privadas
+    ok 8 - F-08 cerrar sesión devuelve al login y bloquea las rutas privadas
+      ---
+      duration_ms: 3856.7943
+      type: 'test'
+      ...
+    1..8
+ok 1 - Autenticación (Selenium)
+  ---
+  duration_ms: 16376.1508
+  type: 'suite'
+  ...
+1..1
+# tests 8
+# suites 1
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16799.9498

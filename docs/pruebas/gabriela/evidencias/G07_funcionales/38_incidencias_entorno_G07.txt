@@ -1,0 +1,237 @@
+﻿REGISTRO DE INCIDENCIAS G07
+Fecha: 2026-12-13 21:28:54
+Responsable: Gabriela
+Proyecto: TravelMate
+
+INC-G07-01
+Error: CommandNotFoundException.
+Causa: Se intento definir VITE_API_URL usando sintaxis
+de archivo .env directamente en PowerShell.
+Correccion: Configurar la variable dentro del archivo .env.
+Estado: Resuelta y verificada.
+
+INC-G07-02
+Error: Variable VITE_API_URL duplicada.
+Correccion: Conservar una sola definicion con la URL
+http://127.0.0.1:8000.
+Estado: Resuelta y verificada.
+
+INC-G07-03
+Advertencia: EBADENGINE.
+Causa: La version instalada de Node.js no cumple el
+requisito declarado por Selenium WebDriver.
+Estado: Pendiente de resolver antes de ejecutar Selenium.
+
+INC-G07-04
+Error: MODULE_NOT_FOUND.
+Causa: Consulta de Selenium desde la carpeta contenedora
+del frontend y no desde la raiz del repositorio.
+Correccion aplicada: Cambiar al directorio correcto.
+Estado: Resuelta y verificada.
+
+INC-G07-05
+Error: PathNotFound.
+Causa: Consulta de archivos de pruebas funcionales desde
+una ubicacion incorrecta.
+Correccion aplicada: Utilizar la raiz del repositorio.
+Estado: Resuelta y verificada.
+
+INC-G07-06
+Error: DirectoryNotFoundException.
+Causa: Las carpetas de evidencias fueron creadas fuera
+del repositorio del backend.
+Correccion aplicada: Crear las carpetas con rutas absolutas.
+Estado: Resuelta y verificada.
+
+OBS-G07-01
+Advertencia: Archivo JavaScript superior a 500 kB.
+Estado: Compilacion exitosa. Advertencia no bloqueante.
+
+OBS-G07-02
+Indicador de error en DevTools.
+Estado: Pendiente de investigar.
+
+Clasificacion general:
+Incidencias de configuracion y ejecucion del entorno.
+No constituyen defectos funcionales confirmados de TravelMate.
+
+INC-G07-07
+Error: PSArgumentNullException.
+Causa: Las variables de PowerShell no estaban
+definidas en la sesion actual de la terminal.
+
+Correccion aplicada:
+Se definieron nuevamente las variables frontend,
+backend y evidencias con sus rutas absolutas.
+
+Estado: Resuelta y verificada.
+Clasificacion: Incidencia de configuracion del entorno.
+No corresponde a un defecto funcional de TravelMate.
+
+
+INC-G07-08
+Error: CommandNotFoundException.
+Causa: Se ejecuto el comando cd. sin separar
+el comando del punto mediante un espacio.
+
+Correccion:
+Utilizar cd . para permanecer en el directorio
+actual o cd .. para retroceder un directorio.
+
+Estado: Error identificado.
+Clasificacion: Incidencia de uso de PowerShell.
+No corresponde a un defecto funcional de TravelMate.
+
+
+ACTUALIZACION INC-G07-03
+
+Version anterior de Node.js: 24.15.0.
+Version actual de Node.js: 24.24.0.
+Version actual de NPM: 11.21.3.
+Version de Selenium WebDriver: 4.55.0.
+
+Correccion aplicada:
+Se actualizo Node.js a una version compatible
+con los requisitos de Selenium WebDriver.
+
+Verificacion:
+Importacion correcta de Selenium.
+Ejecucion satisfactoria de PF-G01.
+Codigo de salida: 0.
+
+Estado: Resuelta y verificada.
+
+OBS-G07-03
+Mensaje: SharedImageManager::ProduceSkia.
+Origen: Subsistema grafico de Google Chrome.
+
+Resultado observado:
+La prueba funcional termino correctamente.
+Una prueba aprobada y cero fallos.
+
+Estado: Observacion no bloqueante.
+No se confirma un defecto funcional de TravelMate.
+
+OBS-G07-04
+Problema: Caracteres especiales incorrectos
+en el reporte TXT de Node.js.
+
+Causa probable:
+Interpretacion incorrecta de la codificacion
+de caracteres en PowerShell.
+
+Accion propuesta:
+Utilizar reportes TAP y salida UTF-8.
+
+Estado: Pendiente de verificar.
+Clasificacion: Incidencia de documentacion.
+
+
+ACTUALIZACION OBS-G07-04
+
+Problema:
+Caracteres especiales incorrectos en los reportes.
+
+Correccion aplicada:
+Configuracion UTF-8 en PowerShell y uso
+del formato TAP de Node.js.
+
+Evidencias:
+41A_PF_G01_reporte_TAP.txt
+42_PF_G02_registro_usuario.txt
+
+Resultado:
+Los reportes muestran correctamente los caracteres
+especiales y las pruebas terminan con codigo 0.
+
+Estado: Resuelta y verificada.
+
+
+OBS-G07-05
+
+Mensaje:
+Broken pipe durante la ejecucion de PF-G02.
+
+Causa posible:
+Cierre de una conexion HTTP durante la finalizacion
+del navegador automatizado.
+
+Verificacion:
+Registro HTTP 201.
+Usuario almacenado correctamente en SQLite.
+Una prueba aprobada y cero fallos.
+Codigo de salida 0.
+
+Estado: Observacion no bloqueante.
+Causa especifica pendiente de confirmar.
+
+
+OBS-G07-06
+
+Mensaje:
+HTTP 400 en POST /usuarios/login/.
+
+Explicacion:
+El metodo verificarServicios de helpers.mjs
+realiza una peticion POST sin credenciales
+para comprobar la disponibilidad del backend.
+
+Estado: Comportamiento esperado de la comprobacion.
+No constituye un defecto funcional confirmado.
+
+
+ACTUALIZACION OBS-G07-03
+
+Los mensajes SharedImageManager::ProduceSkia
+volvieron a aparecer durante las pruebas
+de autenticacion.
+
+Resultado de la regresion:
+8 pruebas aprobadas.
+0 fallos.
+Codigo de salida 0.
+
+Estado: Observacion no bloqueante.
+
+
+ACTUALIZACION OBS-G07-05
+
+Se observaron nuevos mensajes Broken pipe
+durante las ejecuciones de registro duplicado
+e inicio de sesion correcto.
+
+Las solicitudes de registro, autenticacion
+y consulta de recursos protegidos devolvieron
+los codigos HTTP esperados.
+
+Estado: Observacion recurrente no bloqueante.
+Causa especifica pendiente de confirmar.
+
+
+OBS-G07-07
+
+Mensaje:
+Created TensorFlow Lite XNNPACK delegate for CPU.
+
+Clasificacion:
+Mensaje informativo del entorno de ejecucion.
+
+Resultado:
+La regresion de autenticacion finalizo con
+8 pruebas aprobadas y cero fallos.
+
+Estado: No bloqueante.
+
+
+CIERRE G07.01
+
+Pruebas individuales aprobadas: 8 de 8.
+Pruebas de regresion aprobadas: 8 de 8.
+Fallos: 0.
+Cancelaciones: 0.
+Codigo de salida: 0.
+Duracion total: 16799.9498 ms.
+
+No se identificaron nuevos defectos
+funcionales confirmados en este bloque.
+

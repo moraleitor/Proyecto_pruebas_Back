@@ -1,0 +1,67 @@
+﻿G07 - VERIFICACION DE SERVIDORES
+
+domingo, 13 de diciembre de 2026 10:38:47 p. m.
+
+Puerto backend:
+
+ComputerName             : 127.0.0.1
+RemoteAddress            : 127.0.0.1
+ResolvedAddresses        : {127.0.0.1}
+PingSucceeded            : False
+PingReplyDetails         : 
+TcpClientSocket          : 
+TcpTestSucceeded         : True
+RemotePort               : 8000
+TraceRoute               : 
+Detailed                 : False
+InterfaceAlias           : Loopback Pseudo-Interface 1
+InterfaceIndex           : 1
+InterfaceDescription     : 
+NetAdapter               : 
+NetRoute                 : MSFT_NetRoute (InstanceID = ";?A8:8:8;9??55;55:8:8:8:55;")
+SourceAddress            : 127.0.0.1
+NameResolutionSucceeded  : True
+BasicNameResolution      : {Microsoft.DnsClient.Commands.DnsRecord_PTR}
+LLMNRNetbiosRecords      : {}
+DNSOnlyRecords           : {}
+AllNameResolutionResults : Microsoft.DnsClient.Commands.DnsRecord_PTR
+IsAdmin                  : False
+NetworkIsolationContext  : Loopback
+MatchingIPsecRules       : 
+
+
+Puerto frontend:
+
+ComputerName             : 127.0.0.1
+RemoteAddress            : 127.0.0.1
+ResolvedAddresses        : {127.0.0.1}
+PingSucceeded            : False
+PingReplyDetails         : 
+TcpClientSocket          : 
+TcpTestSucceeded         : True
+RemotePort               : 3000
+TraceRoute               : 
+Detailed                 : False
+InterfaceAlias           : Loopback Pseudo-Interface 1
+InterfaceIndex           : 1
+InterfaceDescription     : 
+NetAdapter               : 
+NetRoute                 : MSFT_NetRoute (InstanceID = ";?A8:8:8;9??55;55:8:8:8:55;")
+SourceAddress            : 127.0.0.1
+NameResolutionSucceeded  : True
+BasicNameResolution      : {Microsoft.DnsClient.Commands.DnsRecord_PTR}
+LLMNRNetbiosRecords      : {}
+DNSOnlyRecords           : {}
+AllNameResolutionResults : Microsoft.DnsClient.Commands.DnsRecord_PTR
+IsAdmin                  : False
+NetworkIsolationContext  : Loopback
+MatchingIPsecRules       : 
+
+
+Respuesta HTTP frontend:
+200
+
+Respuesta HTTP backend sin token:
+401
+
+

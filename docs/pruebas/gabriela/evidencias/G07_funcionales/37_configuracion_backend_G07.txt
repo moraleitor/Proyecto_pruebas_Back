@@ -1,0 +1,73 @@
+﻿G07 - CONFIGURACION DEL BACKEND
+
+Fecha de verificacion:
+
+domingo, 13 de diciembre de 2026 9:25:40 p. m.
+
+Directorio de trabajo:
+
+Drive        : C
+Provider     : Microsoft.PowerShell.Core\FileSystem
+ProviderPath : C:\Users\bauti\OneDrive\Documentos\Proyecto_tavelmate_Oficial\Proyecto_pruebas_Back
+Path         : C:\Users\bauti\OneDrive\Documentos\Proyecto_tavelmate_Oficial\Proyecto_pruebas_Back
+
+
+Commit del backend:
+b03a711 Guardar evidencias finales de integracion y regresion G06
+
+Estado del repositorio:
+On branch gabriela-reglas-negocio-pruebas-funcionales
+Your branch is up to date with 'origin/gabriela-reglas-negocio-pruebas-funcionales'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docs/pruebas/gabriela/evidencias/G07_funcionales/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+Version de Python:
+Python 3.12.5
+
+Version de Django:
+6.1.4
+
+Comprobacion de Django:
+System check identified no issues (0 silenced).
+
+Base de datos:
+18 objects imported automatically (use -v 2 for details).
+
+django.db.backends.sqlite3
+C:\Users\bauti\OneDrive\Documentos\Proyecto_tavelmate_Oficial\Proyecto_pruebas_Back\db.sqlite3
+
+Migraciones:
+admin
+ [X] 0001_initial
+ [X] 0002_logentry_remove_auto_add
+ [X] 0003_logentry_add_action_flag_choices
+auth
+ [X] 0001_initial
+ [X] 0002_alter_permission_name_max_length
+ [X] 0003_alter_user_email_max_length
+ [X] 0004_alter_user_username_opts
+ [X] 0005_alter_user_last_login_null
+ [X] 0006_require_contenttypes_0002
+ [X] 0007_alter_validators_add_error_messages
+ [X] 0008_alter_user_username_max_length
+ [X] 0009_alter_user_last_name_max_length
+ [X] 0010_alter_group_name_max_length
+ [X] 0011_update_proxy_permissions
+ [X] 0012_alter_user_first_name_max_length
+contenttypes
+ [X] 0001_initial
+ [X] 0002_remove_content_type_name
+sessions
+ [X] 0001_initial
+travelmate
+ [X] 0001_initial
+
+Archivos ignorados:
+.env
+db.sqlite3
+
+
