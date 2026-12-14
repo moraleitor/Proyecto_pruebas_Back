@@ -519,3 +519,45 @@ de Gabriela utilizando SQLite local.
 Las pruebas complementarias de actividades e
 integridad de fechas se desarrollaran en G07.04.
 
+
+INC-G07-09
+Error: PathNotFound.
+Fecha: 14/12/2026.
+
+Causa:
+Se intento consultar el archivo 65 antes de
+ejecutar el comando que generaba la evidencia.
+
+Correccion aplicada:
+Se ejecuto nuevamente PF-G24 con redireccion
+del resultado al archivo TXT correspondiente.
+
+Estado: Resuelta y verificada.
+Clasificacion: Incidencia de generacion de evidencias.
+
+
+INC-G07-10
+Error: Suite adicional anidada dentro de PF-G24.
+Fecha: 14/12/2026.
+
+Resultado inicial:
+2 pruebas aprobadas, 0 fallidas y 2 suites.
+
+Correccion aplicada:
+Se reviso y corrigio la estructura del archivo
+actividades.test.mjs para conservar una sola
+suite principal.
+
+Resultado esperado y verificado:
+2 pruebas aprobadas, 0 fallidas y 1 suite.
+
+Estado: Resuelta.
+Clasificacion: Incidencia de estructura del codigo
+de automatizacion de pruebas.
+
+Evidencia original:
+66A_incidencia_suite_anidada_G07.txt
+
+Estas incidencias no corresponden a defectos
+funcionales confirmados de TravelMate.
+
