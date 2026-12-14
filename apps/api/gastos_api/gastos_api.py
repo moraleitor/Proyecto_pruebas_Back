@@ -85,7 +85,7 @@ class ResumenPresupuestoApi(APIView):
     # Solo usuarios autenticados
     permission_classes = [IsAuthenticated]
 
-    # Servicio que calcula el resumen
+    # Servicio que calcula el resumen de viajes
     service = GastosService()
 
     def get(self, request, id_viaje):
