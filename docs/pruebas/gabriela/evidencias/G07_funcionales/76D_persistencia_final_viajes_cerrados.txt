@@ -1,0 +1,13 @@
+﻿G07 - PERSISTENCIA FINAL DE VIAJES CERRADOS
+
+lunes, 14 de diciembre de 2026 2:42:13 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Viajes totales: 8
+Viajes finalizados: 4
+Viajes cancelados: 4
+Viajes activos: 8
+Actividades registradas: 0
+[{'id_viaje': 67, 'nombre': 'Viaje funcional Gabriela', 'estado': 'finalizado', 'activo': True, 'usuario__usuario': 'g29_mxmxqepy158'}, {'id_viaje': 68, 'nombre': 'Viaje funcional Gabriela', 'estado': 'finalizado', 'activo': True, 'usuario__usuario': 'g29_mxmxs1lu957'}, {'id_viaje': 69, 'nombre': 'Viaje funcional Gabriela', 'estado': 'cancelado', 'activo': True, 'usuario__usuario': 'g30_mxmxsjqa992'}, {'id_viaje': 70, 'nombre': 'Viaje funcional Gabriela', 'estado': 'cancelado', 'activo': True, 'usuario__usuario': 'g30_mxmxt3an502'}, {'id_viaje': 78, 'nombre': 'Viaje funcional Gabriela', 'estado': 'finalizado', 'activo': True, 'usuario__usuario': 'g29_mxmxuq6j340'}, {'id_viaje': 79, 'nombre': 'Viaje funcional Gabriela', 'estado': 'cancelado', 'activo': True, 'usuario__usuario': 'g30_mxmxuspb297'}, {'id_viaje': 87, 'nombre': 'Viaje funcional Gabriela', 'estado': 'finalizado', 'activo': True, 'usuario__usuario': 'g29_mxmyj23c919'}, {'id_viaje': 88, 'nombre': 'Viaje funcional Gabriela', 'estado': 'cancelado', 'activo': True, 'usuario__usuario': 'g30_mxmyj4j4576'}]
+
+

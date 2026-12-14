@@ -585,3 +585,128 @@ Estado: Resuelta.
 Clasificacion: Incidencia de uso de la terminal.
 No corresponde a un defecto funcional de TravelMate.
 
+
+INC-G07-12
+Fecha: 14/12/2026.
+
+Error:
+ReferenceError: verificarBloqueoViajeCerrado is not defined.
+
+Archivo:
+tests/functional/gabriela/actividades.test.mjs
+
+Pruebas afectadas:
+PF-G29 y PF-G30.
+
+Causa inmediata:
+La funcion auxiliar no esta disponible en el ambito
+de ejecucion de las pruebas.
+
+Resultado de sintaxis:
+Codigo de salida 0.
+Una suite y ocho casos definidos.
+
+Resultado de regresion:
+8 pruebas ejecutadas.
+6 aprobadas.
+2 fallidas.
+Codigo de salida 1.
+
+Persistencia:
+0 viajes y 0 actividades correspondientes
+a los escenarios PF-G29 y PF-G30.
+
+Correccion propuesta:
+Revisar la ubicacion y el ambito de las funciones
+auxiliares dentro del describe principal.
+
+Evidencias originales:
+74A_incidencia_PF_G29_ReferenceError.txt
+75B_incidencia_PF_G30_ReferenceError.txt
+75C_persistencia_antes_correccion.txt
+76A_regresion_fallida_G07_viajes_cerrados.txt
+
+Estado: Pendiente de correccion.
+
+Clasificacion:
+Incidencia del codigo de automatizacion.
+No constituye un defecto funcional confirmado
+de TravelMate.
+
+ACTUALIZACION INC-G07-12
+Fecha: 14/12/2026.
+
+Correccion aplicada:
+Se corrigio el ambito de las funciones auxiliares
+cambiarEstadoViaje y verificarBloqueoViajeCerrado.
+
+Posteriormente se eliminaron las declaraciones
+duplicadas, conservando una unica implementacion
+de cada funcion dentro del describe principal.
+
+Resultado anterior:
+8 pruebas ejecutadas.
+6 aprobadas.
+2 fallidas.
+Codigo de salida: 1.
+
+Resultado posterior:
+8 pruebas ejecutadas.
+8 aprobadas.
+0 fallidas.
+Codigo de salida: 0.
+
+Verificacion de persistencia:
+4 viajes registrados.
+2 viajes finalizados.
+2 viajes cancelados.
+4 viajes activos.
+0 actividades registradas en los viajes cerrados.
+
+Evidencia definitiva:
+76B_regresion_G07_codigo_depurado.txt
+
+Estado: Resuelta y verificada.
+
+Clasificacion:
+Incidencia del codigo de automatizacion.
+No corresponde a un defecto funcional de TravelMate.
+
+
+INC-G07-13
+Fecha: 14/12/2026.
+
+Error:
+SyntaxError: Unexpected token ')'.
+
+Archivo:
+tests/functional/gabriela/actividades.test.mjs
+
+Linea reportada: 1355.
+
+Contexto:
+El error aparecio durante la eliminacion de
+las declaraciones duplicadas de las funciones
+auxiliares.
+
+Correccion aplicada:
+Se corrigio la estructura sintactica del archivo.
+
+Verificacion:
+node --check devuelve codigo de salida 0.
+Una suite principal.
+Ocho pruebas funcionales.
+Una declaracion de cambiarEstadoViaje.
+Una declaracion de verificarBloqueoViajeCerrado.
+
+Regresion posterior:
+8 pruebas aprobadas.
+0 pruebas fallidas.
+Duracion total: 31.9647414 segundos.
+
+Estado: Resuelta y verificada.
+
+Clasificacion:
+Incidencia de sintaxis del codigo de automatizacion.
+No corresponde a un defecto funcional de TravelMate.
+
