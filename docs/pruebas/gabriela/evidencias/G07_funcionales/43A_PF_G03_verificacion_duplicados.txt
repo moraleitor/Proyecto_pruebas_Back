@@ -1,0 +1,9 @@
+﻿PF-G03 - VERIFICACION DE USUARIOS DUPLICADOS
+
+domingo, 13 de diciembre de 2026 11:13:34 p. m.
+18 objects imported automatically (use -v 2 for details).
+
+Usuarios de prueba: [{'id_usuario': 2, 'usuario': 'dup_mxmrb1r4660', 'activo': True}]
+Usuarios duplicados: []
+
+
