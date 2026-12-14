@@ -439,3 +439,83 @@ la interfaz grafica, la API REST y SQLite.
 No se identificaron nuevos defectos funcionales
 confirmados durante esta prueba.
 
+
+ACTUALIZACION OBS-G07-05 - REGRESION COMPLETA
+
+Fecha: 14 de diciembre de 2026.
+
+Durante la regresion funcional completa se
+observaron nuevamente mensajes Broken pipe
+en el servidor Django.
+
+La captura del servidor muestra operaciones
+de creacion, consulta, edicion y eliminacion
+de viajes con las respuestas esperadas.
+
+DELETE /viajes/23/ devuelve HTTP 204.
+GET /viajes/23/ devuelve HTTP 404.
+GET /viajes/24/ devuelve HTTP 404.
+
+Los resultados son compatibles con los casos
+de borrado logico y privacidad.
+
+No se observan respuestas HTTP 500 en el
+fragmento del servidor proporcionado.
+
+Estado: Observacion recurrente no bloqueante.
+Causa especifica pendiente de confirmar.
+
+
+OBS-G07-10
+
+Mensaje:
+Created TensorFlow Lite XNNPACK delegate for CPU.
+
+Contexto:
+Ejecucion de la regresion funcional completa
+mediante Selenium y Chrome.
+
+Clasificacion:
+Mensaje informativo del entorno del navegador.
+
+Resultado:
+22 pruebas aprobadas y cero fallos.
+
+Estado: No bloqueante.
+
+
+CIERRE G07.03 - REGRESION FUNCIONAL ORIGINAL
+
+Regresion de modulos relacionados:
+
+Pruebas ejecutadas: 8.
+Pruebas aprobadas: 8.
+Pruebas fallidas: 0.
+Pruebas canceladas: 0.
+Pruebas omitidas: 0.
+Duracion: 10788.2261 ms.
+Codigo de salida: 0.
+
+Regresion funcional completa:
+
+Pruebas ejecutadas: 22.
+Suites ejecutadas: 3.
+Pruebas aprobadas: 22.
+Pruebas fallidas: 0.
+Pruebas canceladas: 0.
+Pruebas omitidas: 0.
+Duracion: 35655.3318 ms.
+Codigo de salida: 0.
+
+Se verifica satisfactoriamente el plan original
+de pruebas funcionales desarrollado por Felipe.
+
+No se identificaron nuevos defectos funcionales
+confirmados en los casos ejecutados.
+
+Las pruebas fueron realizadas contra el backend
+de Gabriela utilizando SQLite local.
+
+Las pruebas complementarias de actividades e
+integridad de fechas se desarrollaran en G07.04.
+
