@@ -1,0 +1,9 @@
+﻿PF-G02 - VERIFICACION DE PERSISTENCIA
+
+domingo, 13 de diciembre de 2026 11:06:25 p. m.
+18 objects imported automatically (use -v 2 for details).
+
+Total: 1
+[{'id_usuario': 1, 'usuario': 'reg_mxmqyp53', 'nombre': 'Persona Funcional', 'activo': True}]
+
+
