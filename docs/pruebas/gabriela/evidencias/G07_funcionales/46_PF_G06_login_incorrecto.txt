@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: Autenticación (Selenium)
+    # Subtest: F-06 el login con contraseña incorrecta muestra un error y no entra
+    ok 1 - F-06 el login con contraseña incorrecta muestra un error y no entra
+      ---
+      duration_ms: 3552.5701
+      type: 'test'
+      ...
+    1..1
+ok 1 - Autenticación (Selenium)
+  ---
+  duration_ms: 4445.6529
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4742.6977
