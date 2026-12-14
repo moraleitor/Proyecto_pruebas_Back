@@ -1,0 +1,13 @@
+﻿PF-G27 - VERIFICACION DE BORRADO LOGICO SQLITE
+
+lunes, 14 de diciembre de 2026 1:36:11 a. m.
+18 objects imported automatically (use -v 2 for details).
+
+Viajes: 2
+Viajes activos: 2
+Actividades totales: 2
+Actividades activas: 0
+Actividades inactivas: 2
+[{'id_actividad': 12, 'viaje_id': 42, 'nombre': 'Actividad para eliminar', 'activo': False}, {'id_actividad': 13, 'viaje_id': 43, 'nombre': 'Actividad para eliminar', 'activo': False}]
+
+

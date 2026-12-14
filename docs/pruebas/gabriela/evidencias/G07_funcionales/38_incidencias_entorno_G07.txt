@@ -561,3 +561,27 @@ Evidencia original:
 Estas incidencias no corresponden a defectos
 funcionales confirmados de TravelMate.
 
+
+INC-G07-11
+Fecha: 14/12/2026.
+Error: ParserError - MissingArgument.
+
+Causa:
+Se ejecutaron nombres de funciones e importaciones
+de JavaScript directamente en PowerShell.
+
+Correccion:
+Las importaciones deben revisarse dentro del archivo
+tests/functional/gabriela/actividades.test.mjs.
+
+Verificacion:
+La comprobacion de sintaxis con node --check
+finalizo con codigo 0.
+PF-G26 y PF-G27 fueron aprobadas.
+La regresion final obtuvo 5 pruebas aprobadas
+y 0 fallidas.
+
+Estado: Resuelta.
+Clasificacion: Incidencia de uso de la terminal.
+No corresponde a un defecto funcional de TravelMate.
+
